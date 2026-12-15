@@ -147,6 +147,7 @@
         peek.classList.add('is-on');
       });
       a.addEventListener('pointerleave', function () { peek.classList.remove('is-on'); });
+      window.addEventListener('scroll', function () { peek.classList.remove('is-on'); }, { passive: true });
       a.addEventListener('pointermove', function (e) {
         cancelAnimationFrame(praf);
         praf = requestAnimationFrame(function () {
