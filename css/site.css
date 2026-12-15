@@ -279,6 +279,17 @@ em{font-style:italic}
 .foot a{text-decoration:none}
 .foot a:hover{color:var(--ivory)}
 .foot__c{margin:1.6rem 0 0;font-size:.82rem;color:var(--mute)}
+.foot .foot__pol{margin:1.6rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.86rem}
+.foot__pol span{color:var(--gold);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;align-self:center}
+.foot__pol a{color:var(--mute)}
+.pol{padding:clamp(7rem,14vw,9rem) 0 clamp(3rem,7vw,5rem)}
+.pol__in{max-width:46rem}
+.pol__back{display:inline-block;color:var(--gold);text-decoration:none;font-size:.9rem;margin-bottom:1.6rem}
+.pol h1{font:400 clamp(2.2rem,5vw,3.4rem)/1.1 var(--serif);letter-spacing:-.02em;margin:0 0 2rem}
+.pol__body p{color:var(--mute);margin:0 0 1.1rem}
+.pol__nav{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
+.pol__nav a{color:var(--ivory);text-decoration:none}
+.pol__nav a[aria-current]{color:var(--silk)}
 
 /* Reveal */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}

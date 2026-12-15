@@ -129,6 +129,19 @@
     if (ct[1]) { var ia = ct[1].querySelector('a'); ia.textContent = '@' + ig; ia.href = 'https://www.instagram.com/' + encodeURIComponent(ig); }
     if (ct[2]) ct[2].querySelector('address').textContent = ft.address || '';
     if (ig) document.querySelectorAll('a.ico[href*="instagram.com"]').forEach(function (a) { a.href = 'https://www.instagram.com/' + encodeURIComponent(ig); a.setAttribute('aria-label', 'Instagram: @' + ig); });
+
+    /* Politikalar (en alttaki linkler) */
+    if (Array.isArray(c.policies)) {
+      var pol = $('#foot-pol');
+      if (pol) {
+        if (c.policies.length) {
+          pol.innerHTML = '<span>Politikalar</span>' + c.policies.map(function (p) {
+            return '<a href="politika.html?p=' + encodeURIComponent(p.slug) + '">' + esc(p.title) + '</a>';
+          }).join('');
+        } else pol.remove();
+      }
+    }
+    window.IPK_CONTENT = c;
   }
 
   /* Önce son kaydedilen içerik (hızlı açılış), sonra CRM'deki güncel içerik; en fazla 2,5 sn beklenir. */
