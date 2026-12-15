@@ -1,5 +1,5 @@
 /* İpekyolu Media — etkileşimler. Veri saklamaz, üçüncü taraf izleme yok. */
-(function () {
+function ipkInit() {
   'use strict';
   var doc = document.documentElement;
   doc.classList.add('js');
@@ -197,9 +197,10 @@
     var lines = ['Merhaba İpekyolu Media, teklif almak istiyorum.', '', 'Ad soyad: ' + ad];
     if (is) lines.push('İşletme: ' + is);
     lines.push('İhtiyaç: ' + hz, '', ms);
-    var url = 'https://wa.me/905415351229?text=' + encodeURIComponent(lines.join('\n'));
+    var url = 'https://wa.me/' + (window.IPK_WA || '905415351229') + '?text=' + encodeURIComponent(lines.join('\n'));
     var w = window.open(url, '_blank');
     if (w) { w.opener = null; } else { window.location.href = url; }
     okEl.textContent = 'WhatsApp açıldı; mesajınız hazır. Göndermek için WhatsApp\'ta gönder\'e dokunun.';
   });
-})();
+}
+if (window.ipkContent) ipkContent(ipkInit); else ipkInit();
