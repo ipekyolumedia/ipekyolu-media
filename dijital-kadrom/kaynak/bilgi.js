@@ -1,4 +1,4 @@
-// Dijital Takım demosu. Bütün kişiler ve rakamlar uydurmadır.
+// Dijital Kadrom demosu. Bütün kişiler ve rakamlar uydurmadır.
 // o: örnek sorular (| ile), s: cevap, g: görsel [tip, veri], t: hazır mesaj
 export const AJAN = {
   mudur:{ad:'Müdür',unvan:'Stüdyo Müdürü',is:'Günü özetler, işi dağıtır',renk:'#FF5A36'},
@@ -165,9 +165,9 @@ k('mudur','selam','merhaba|selam|günaydın|iyi günler|iyi akşamlar|hey|selamu
 k('mudur','nasilsin','nasılsın|naber|ne haber|keyifler nasıl|iyi misin','İyiyim, teşekkür ederim. Stüdyo da iyi, bugün 45 yerin 36\'sı dolu. Siz nasılsınız, neye bakalım?',null),
 k('mudur','tesekkur','teşekkürler|sağ ol|çok iyi|harika|süper|eyvallah|tamamdır|tamam|güzel|bravo','Rica ederim. Başka bir şeye bakmamı isterseniz buradayım.',null),
 k('mudur','gorusuruz','görüşürüz|hoşça kal|iyi geceler|kapat|bay bay','Görüşürüz. Akşam 18.00\'deki boş yeri unutmayalım.',null),
-k('mudur','kimsin','sen kimsin|adın ne|robot musun|yapay zeka mısın|insan mısın|gerçek misin|kiminle konuşuyorum','Ben Dijital Takım\'ın müdürüyüm. İnsan değilim, stüdyonun işini takip eden bir yapay zekâ ekibinin başındayım.',null),
+k('mudur','kimsin','sen kimsin|adın ne|robot musun|yapay zeka mısın|insan mısın|gerçek misin|kiminle konuşuyorum','Ben Dijital Kadrom\'un müdürüyüm. İnsan değilim, stüdyonun işini takip eden bir yapay zekâ ekibinin başındayım.',null),
 k('mudur','demomu','bu gerçek mi|bu veriler gerçek mi|bu demo mu|isimler gerçek mi|bunlar kimin bilgisi','Hayır, burası demo. İsimler ve rakamlar uydurma, cevaplar da önceden hazırlandı. Kurulumda kendi stüdyonuzun kayıtlarıyla çalışır.',null),
-k('mudur','urunfiyat','bu sistemin fiyatı ne kadar|dijital takım kaç para|bu ürünü nasıl satın alırım|kurulum ücreti ne|bunu almak istiyorum|siz ne kadar alıyorsunuz bu iş için|aylık kaç para bu sistem|dijital takım istiyorum','Fiyat stüdyonuzun ihtiyacına göre değişiyor. Aşağıdaki WhatsApp düğmesinden yazın, kaç eğitmen ve kaç üyeniz olduğunu söyleyin, net konuşalım.',null),
+k('mudur','urunfiyat','bu sistemin fiyatı ne kadar|dijital kadrom kaç para|dijital kadro ne kadar|dijital takım kaç para|bu ürünü nasıl satın alırım|kurulum ücreti ne|bunu almak istiyorum|siz ne kadar alıyorsunuz bu iş için|aylık kaç para bu sistem|dijital kadrom istiyorum|dijital takım istiyorum','Fiyat stüdyonuzun ihtiyacına göre değişiyor. Aşağıdaki WhatsApp düğmesinden yazın, kaç eğitmen ve kaç üyeniz olduğunu söyleyin, net konuşalım.',null),
 k('mudur','nasilkurulur','bu sistem nasıl kuruluyor|kurulum nasıl oluyor|benim stüdyomda nasıl çalışacak|hangi programa bağlanıyor|bilgisayarıma mı kuracaksınız|telefondan kullanabilir miyim|claude nedir|bu nasıl çalışıyor|eğitim veriyor musunuz','Adınıza bir Claude hesabı açılıyor, takviminiz ve tablolarınız bağlanıyor, ekip onları okuyor. Kurulumu ve eğitimi İpekyolu Media yapıyor.',null),
 k('mudur','veri','bilgilerim güvende mi|verilerimi kim görüyor|kvkk uyumlu mu|üye bilgileri nereye gidiyor|verilerim nerede saklanıyor|sesimi kaydediyor musunuz','Bu demoda hiçbir bilginiz kaydedilmiyor. Gerçek kurulumda kayıtlar sizin hesabınızda durur. KVKK tarafını da kurulumdan önce birlikte netleştiririz.',null),
 k('mudur','otomatik','mesajları kendin mi gönderiyorsun|otomatik mesaj atıyor mu|benim yerime mesaj gönderir misin|bana sormadan bir şey yapar mısın|whatsapp a bağlanıyor mu|sen gönder','Mesajı ben hazırlarım, göndermeye siz karar verirsiniz. Size sormadan kimseye yazmam.',null)

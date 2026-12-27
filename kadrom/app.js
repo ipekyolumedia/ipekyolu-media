@@ -261,7 +261,7 @@ $('#quizk').addEventListener('click', e => {
 /* ---------- WhatsApp ---------- */
 function waGuncelle(){
   const S = SEKTOR[sek], g = girilen[sek] || {};
-  let t = `Merhaba İpekyolu Media, ${g.isletme ? g.isletme + ' (' + S.ad.toLocaleLowerCase('tr') + ')' : S.ad.toLocaleLowerCase('tr') + ' işletmem'} için Dijital Takım 15 dakikalık ücretsiz kurulum görüşmesi istiyorum.`;
+  let t = `Merhaba İpekyolu Media, ${g.isletme ? g.isletme + ' (' + S.ad.toLocaleLowerCase('tr') + ')' : S.ad.toLocaleLowerCase('tr') + ' işletmem'} için Dijital Kadrom 15 dakikalık ücretsiz kurulum görüşmesi istiyorum.`;
   if (quizSonuc) t += ` Testte haftada ${quizSonuc.saat} saat çıktı.`;
   const href = `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
   document.querySelectorAll('[data-wa]').forEach(a => { a.href = href; a.target = '_blank'; a.rel = 'noopener'; });

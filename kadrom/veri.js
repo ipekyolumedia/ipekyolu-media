@@ -1,4 +1,4 @@
-/* Dijital Takım, sektör paketleri.
+/* Dijital Kadrom, sektör paketleri.
    Bütün işletme adları, kişiler ve rakamlar örnektir.
    Süslü parantezli alanlar {isletme} kullanıcının girdiği bilgiyle dolar. */
 
