@@ -3,83 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dijital Takım: pilates stüdyoları için sesli ekip | İpekyolu Media</title>
-<meta name="description" content="İptalleri, deneme derslerini, ödemeleri ve paylaşımları sesli sorun, ekibiniz cevaplasın. Pilates stüdyoları için Dijital Takım'ın canlı demosu.">
+<title>Dijital Takım: pilates stüdyoları için yapay zekâ ekibi | İpekyolu Media</title>
+<meta name="description" content="İptalleri, deneme derslerini, ödemeleri ve paylaşımları sorun, ekibiniz cevaplasın. Pilates stüdyoları için Dijital Takım'ın canlı demosu.">
 <link rel="canonical" href="https://www.ipekyolumedia.com/dijital-takim/">
-<meta name="theme-color" content="#D5DEE3">
+<meta name="theme-color" content="#130B2B">
 <meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Dijital Takım, pilates stüdyoları için">
-<meta property="og:description" content="Bir yay seçin, sorunuzu sesli sorun. Demo.">
+<meta property="og:description" content="Stüdyonuzun işini takip eden altı kişilik yapay zekâ ekibi. Demoyu deneyin.">
 <meta property="og:url" content="https://www.ipekyolumedia.com/dijital-takim/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3B40'/%3E%3Cpath d='M32 6v8l12 5-24 9 24 9-24 9 12 5v7' stroke='%23F2B01E' stroke-width='5' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preload" href="font/fg.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23130B2B'/%3E%3Cg fill='none' stroke-width='9'%3E%3Cpath d='M32 13a19 19 0 0 1 16.5 9.5' stroke='%23FF5A36'/%3E%3Cpath d='M48.5 22.500a19 19 0 0 1 0 19' stroke='%234C7DFF'/%3E%3Cpath d='M48.500 41.500A19 19 0 0 1 32 51' stroke='%23FFB627'/%3E%3Cpath d='M32 51a19 19 0 0 1-16.500-9.500' stroke='%231FC98B'/%3E%3Cpath d='M15.500 41.500a19 19 0 0 1 0-19' stroke='%23A66BFF'/%3E%3Cpath d='M15.500 22.500A19 19 0 0 1 32 13' stroke='%23FF6FB1'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="font/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css?v=2">
 </head>
 <body>
 <a class="atla" href="#demo">Demoya geç</a>
+<canvas id="tuval" aria-hidden="true"></canvas>
 <header class="ust">
-  <a href="https://www.ipekyolumedia.com/">İpekyolu Media</a>
-  <a href="#kurulum">Kurulum</a>
+  <a class="marka" href="https://www.ipekyolumedia.com/">İpekyolu Media</a>
+  <nav><a href="#gun" data-git="gun">Bir gün</a><a href="#kurulum" data-git="kurulum">Kurulum</a><a class="dugme ince" href="#demo" data-git="demo">Demoyu dene</a></nav>
 </header>
 <main>
-<section class="sahne">
-  <div class="giris">
-    <h1>Dijital Takım</h1>
-    <p class="alt">Pilates stüdyonuzun işini takip eden ekip. Bir yay seçin, sorunuzu sorun, sesli cevap alın.</p>
-    <p class="not">Bu bir demodur. İsimler ve rakamlar uydurma bir stüdyoya ait, cevaplar önceden hazırlandı.</p>
-  </div>
-  <div class="reformer" id="demo">
-    <div class="bar" role="group" aria-label="Ekip üyesi seçin" id="bar"></div>
-    <canvas id="yaylar" aria-hidden="true"></canvas>
-    <div class="kizak" id="kizak">
-      <div class="omuz" aria-hidden="true"></div>
-      <div class="kim"><h2 id="unvan"></h2><p id="is"></p></div>
-      <div class="cevap" id="cevap" aria-live="polite" hidden>
-        <p class="soru" id="soru"></p>
-        <p class="soz" id="soz"></p>
-        <dl id="liste"></dl>
-        <div class="taslak" id="taslak" hidden><p id="taslakMetin"></p><button type="button" id="onayla">Onayla</button><p class="onay" id="onay" role="status"></p></div>
-        <button type="button" class="tekrar" id="tekrar">Tekrar dinle</button>
-      </div>
-      <button type="button" id="mik" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="mikYazi">Sesli sor</span></button>
-      <p class="durum" id="durum" role="status"></p>
-      <div class="sorular" id="sorular"></div>
-      <form class="sor" id="form">
-        <label class="gizli" for="yaz">Sorunuzu yazın</label>
-        <input id="yaz" autocomplete="off" enterkeyhint="send" placeholder="Ya da sorunuzu yazın">
-        <button type="submit">Sor</button>
-      </form>
-    </div>
+<section class="kapak">
+  <h1 aria-label="Dijital Takım"><b aria-hidden="true"><span>Dijital</span></b> <b aria-hidden="true"><span>Takım</span></b></h1>
+  <div class="alt">
+    <p>Pilates stüdyonuzun dersini, ödemesini ve paylaşımını takip eden altı kişilik yapay zekâ ekibi.</p>
+    <a class="dugme" href="#demo" data-git="demo">Ekibe bir soru sorun</a>
   </div>
 </section>
 
-<section class="kadro">
-  <h2>Kadronun geri kalanı</h2>
-  <p>Demoda altı kişi konuşuyor. Stüdyonuzun ihtiyacına göre bu beşi de ekibe katılır.</p>
+<section class="demo" id="demo">
+  <div class="yan"><h2>Sorun, ekip cevaplasın</h2><p>Konuşur gibi yazın ya da mikrofona basın. İşi doğru kişi üstlenir.</p></div>
+  <div class="konsol" id="konsol">
+    <div class="baslik"><b>Örnek Stüdyo</b><span>Demo, veriler uydurma</span></div>
+    <div class="ajanlar" id="ajanlar" role="group" aria-label="Ekip üyesi seçin"></div>
+    <div class="akis" id="akis" data-lenis-prevent role="log" aria-live="polite" tabindex="0" aria-label="Konuşma"></div>
+    <div class="oneri" id="oneri" data-lenis-prevent role="group" aria-label="Örnek sorular"></div>
+    <form id="form"><button type="button" id="mik" aria-label="Sesli sor" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <label class="gizli" for="yaz">Sorunuz</label><input id="yaz" autocomplete="off" enterkeyhint="send" placeholder="Stüdyonuzu sorun">
+      <button type="submit" class="gonder">Sor</button></form>
+    <p class="durum" id="durum" role="status"></p>
+  </div>
+</section>
+
+<section class="gun" id="gun"><div class="sabit">
+  <h2>Stüdyoda bir gün</h2>
+  <div id="gic"><p class="saat" id="saat"></p><p class="gkim" id="gkim"></p><h3 id="gbas"></h3><p class="gmetin" id="gmetin"></p></div>
+</div></section>
+
+<section class="kadro" id="kadro">
+  <h2>İhtiyaç oldukça ekip büyür</h2>
   <ul>
-    <li><b>Eğitmen Koordinatörü</b> İzinleri, yerine bakacak eğitmeni ve ders sayılarını takip eder.</li>
-    <li><b>Kampanya ve İş Geliştirme</b> Boş saatler için kampanya, çevredeki şirketler için teklif hazırlar.</li>
-    <li><b>Pazar Araştırmacısı</b> Yakındaki stüdyoların fiyatlarına ve yorumlarına bakar.</li>
-    <li><b>Web ve Google Sorumlusu</b> Sitenizi ve Google profilinizi güncel tutmak için içerik hazırlar.</li>
-    <li><b>Veri Analisti</b> En boş saati, en çok tutulan dersi ve üye kaybını raporlar.</li>
+    <li><b>Eğitmen Koordinatörü</b><span>İzinleri, yerine bakacak eğitmeni ve ders sayılarını takip eder.</span></li>
+    <li><b>İş Geliştirme</b><span>Çevredeki şirketlere teklif, boş saatlere kampanya hazırlar.</span></li>
+    <li><b>Pazar Araştırmacısı</b><span>Yakındaki stüdyoların fiyatlarına ve yorumlarına bakar.</span></li>
+    <li><b>Web ve Google</b><span>Siteniz ve Google profiliniz için güncel içerik hazırlar.</span></li>
+    <li><b>Veri Analisti</b><span>Boş saatleri, tutulan dersleri ve üye kaybını raporlar.</span></li>
   </ul>
 </section>
 
 <section class="kurulum" id="kurulum">
-  <h2>Sizin stüdyonuzda nasıl çalışır?</h2>
+  <h2>Sizin stüdyonuzda</h2>
   <dl>
-    <div><dt>Kendi verinizle</dt><dd>Ekip, takviminizdeki ve tablolarınızdaki bilgiyi okur. Kayıtlar güncel tutuldukça cevaplar da doğru olur.</dd></div>
-    <div><dt>Kendi hesabınızla</dt><dd>Takım, adınıza açılan ücretli bir Claude hesabında çalışır. Kurulumu ve eğitimi biz yaparız.</dd></div>
-    <div><dt>Sizin onayınızla</dt><dd>Mesajları ve paylaşımları ekip hazırlar. Göndermeye siz karar verirsiniz.</dd></div>
+    <div><dt>Kendi verinizle çalışır</dt><dd>Ekip takviminizi ve tablolarınızı okur. Kayıtlar güncel tutuldukça cevaplar da doğru olur.</dd></div>
+    <div><dt>Kendi hesabınızda durur</dt><dd>Takım, adınıza açılan ücretli bir Claude hesabında çalışır. Kurulumu ve eğitimi biz yaparız.</dd></div>
+    <div><dt>Son söz sizde kalır</dt><dd>Mesajları ve paylaşımları ekip hazırlar. Göndermeye siz karar verirsiniz.</dd></div>
   </dl>
-  <p class="cagri"><a href="https://wa.me/905415351229?text=Merhaba%2C%20Dijital%20Tak%C4%B1m%20demosunu%20denedim.%20Pilates%20st%C3%BCdyom%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan stüdyonuzu anlatın</a></p>
+</section>
+
+<section class="son" id="son">
+  <h2>Kendi ekibinizi kuralım</h2>
+  <p>Kaç eğitmeniniz ve kaç üyeniz var, yazın. Hangi ajanların işinize yarayacağını birlikte seçelim.</p>
+  <a class="dugme" href="https://wa.me/905415351229?text=Merhaba%2C%20Dijital%20Tak%C4%B1m%20demosunu%20denedim.%20Pilates%20st%C3%BCdyom%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan yazın</a>
 </section>
 </main>
-<footer>
-  <p>İpekyolu Media, Çankaya, Ankara. <a href="tel:+905415351229">0541 535 12 29</a></p>
-  <p>Mikrofonu kullanırsanız sesinizi yazıya tarayıcınızın kendi ses tanıma hizmeti çevirir. Bu sayfa sesinizi kaydetmez.</p>
-</footer>
-<script src="veri.js"></script>
-<script src="uygulama.js"></script>
+<footer><p>İpekyolu Media, Çankaya, Ankara. <a href="tel:+905415351229">0541 535 12 29</a></p><p>Mikrofonu kullanırsanız sesinizi yazıya tarayıcınızın kendi ses tanıma hizmeti çevirir. Bu sayfa sesinizi kaydetmez.</p></footer>
+<script src="uygulama.js?v=2" defer></script>
 </body>
 </html>
