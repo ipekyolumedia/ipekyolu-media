@@ -11,7 +11,7 @@ let yay=null;try{yay=yayKur($('tuval'),IDLER.map(i=>AJAN[i].renk))}catch(e){docu
 let lenis=null;
 if(!sakin){lenis=new Lenis({lerp:.11,anchors:false});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.lagSmoothing(0)}
 let konusma=0,yayKonum=()=>{};
-const HERO=genis?{k:1,x:.02,y:-.3,o:.5,rx:-.7,ry:.3}:{k:1,x:0,y:-.07,o:.76,rx:-.6,ry:.3};
+const HERO=genis?{k:1,x:.02,y:-.3,o:.5,rx:-.7,ry:.3}:{k:1,x:0,y:-.075,o:.76*Math.min(1,innerHeight/innerWidth/2.08),rx:-.6,ry:.3};
 const DEMO=genis?{x:-.58,y:-.36,o:.34,rx:-.45,ry:.3,sonuk:.8}:{x:.62,y:.74,o:.3,rx:-.4,ry:.3,sonuk:.6};
 gsap.ticker.add(t=>{lenis&&lenis.raf(t*1000);if(!yay||document.hidden)return;
   konusma*=.985;let v=konusma>.02?konusma*(.55+.45*Math.sin(t*13)*Math.sin(t*4.1)):0;if(SES_VAR&&analiz&&calan)v=duzey();
