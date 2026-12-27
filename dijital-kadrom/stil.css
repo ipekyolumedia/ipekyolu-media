@@ -19,7 +19,7 @@ h2{font-size:clamp(2.3rem,8.6vw,5.6rem);line-height:.98;letter-spacing:-.035em;f
 .ust a{text-decoration:none}.ust nav{display:flex;align-items:center;gap:1.8rem}.ust nav a:not(.dugme){display:none}
 /* kapak */
 .kapak{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:5.6rem var(--ped) 1.8rem;position:relative}
-h1{font-size:20.800vw;line-height:.86;letter-spacing:-.055em;font-weight:800;font-stretch:100%;position:relative;z-index:1}
+h1{font-size:min(20.800vw,11.600svh);line-height:.86;letter-spacing:-.055em;font-weight:800;font-stretch:100%;position:relative;z-index:1}
 h1 b{display:block;overflow:hidden;font-weight:inherit;padding:.06em .05em .2em 0;margin-bottom:-.2em}h1 span{display:block}
 .alt{position:relative;z-index:4;display:grid;gap:1.2rem;margin-top:1.4rem}
 .alt p{font-size:1.2rem;line-height:1.38;max-width:32ch}

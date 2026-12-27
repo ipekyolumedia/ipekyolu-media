@@ -4,7 +4,7 @@ const WA = '905415351229';
 const RENK = {mudur:'#FFB627',resepsiyon:'#4C7DFF',takvim:'#A66BFF',kasa:'#1FC98B',pazarlama:'#FF6FB1',takip:'#FF8A3D',ekstra:'#5BD1E6'};
 const SIRA = ['mudur','resepsiyon','takvim','kasa','pazarlama','takip','ekstra'];
 const ORNEK_KISI = {pilates:'Zeynep Hanım', avukat:'Mehmet Bey', anaokulu:'Canan Hanım'};
-const VIDEO = {pilates:'https://d2ol7oe51mr4n9.cloudfront.net/user_3J15TAMGgWZ1uGCLpMstPVzZDlV/f11f018a-7e6e-41a3-b742-21973ffd03a8.mp4', avukat:'https://d2ol7oe51mr4n9.cloudfront.net/user_3J15TAMGgWZ1uGCLpMstPVzZDlV/42b8b20b-745b-4eee-884d-997984a78b2c.mp4', anaokulu:'https://d2ol7oe51mr4n9.cloudfront.net/user_3J15TAMGgWZ1uGCLpMstPVzZDlV/9d356436-c64f-4a5d-8cd7-e7c5cc7fd4ca.mp4'};
+const VIDEO = {pilates:'https://d2ol7oe51mr4n9.cloudfront.net/user_3J15TAMGgWZ1uGCLpMstPVzZDlV/4abc2bcd-e492-4a27-900d-5b763935b58e.mp4', avukat:'https://d2ol7oe51mr4n9.cloudfront.net/user_3J15TAMGgWZ1uGCLpMstPVzZDlV/c7526d94-fda7-4f45-888d-fc102304cfb3.mp4', anaokulu:'https://d2ol7oe51mr4n9.cloudfront.net/user_3J15TAMGgWZ1uGCLpMstPVzZDlV/751e2074-897e-4c3b-907a-6374521d6c1e.mp4'};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 export const duz = s => s.toLocaleLowerCase('tr').replace(/[âîû]/g,c=>({â:'a',î:'i',û:'u'}[c])).replace(/[ığüşöç]/g,c=>({ı:'i',ğ:'g',ü:'u',ş:'s',ö:'o',ç:'c'}[c])).replace(/['’]/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
