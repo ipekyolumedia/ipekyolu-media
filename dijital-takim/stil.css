@@ -102,3 +102,6 @@ footer{position:relative;z-index:4;padding:1.6rem var(--ped) 2rem;color:var(--so
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .hepsi{width:100%;min-height:44px;border:0;border-top:1px solid var(--cizgi);background:none;text-align:left;padding:0;color:var(--soluk);font-weight:600}
+.uc-yok #tuval{display:none}
+.uc-yok .kapak::after{content:"";position:absolute;z-index:2;left:50%;top:54%;width:min(86vw,46svh);aspect-ratio:1;transform:translate(-50%,-50%);background:url(yay.webp) center/contain no-repeat;pointer-events:none}
+@media(min-width:1000px){.uc-yok .kapak::after{top:66%;width:min(40vw,62svh)}}
