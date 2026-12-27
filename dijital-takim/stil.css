@@ -1,0 +1,84 @@
+@font-face{font-family:FG;src:url(font/fg-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:FG;src:url(font/fg.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2122}
+:root{--duvar:#D5DEE3;--celik:#7E8D95;--deri:#0F3B40;--deri2:#17525A;--murekkep:#0A2529;--kagit:#fff;--yay:#D7332B}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--duvar);color:var(--murekkep);font:400 1.0625rem/1.5 FG,system-ui,sans-serif}
+h1,h2,p,dl,dd,ul{margin:0;padding:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #1E5BB8;outline-offset:3px}
+[hidden]{display:none!important}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.atla{position:absolute;left:-999px}.atla:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:9}
+.ust{display:flex;justify-content:space-between;padding:1rem 1.25rem;max-width:76rem;margin:auto;font-weight:600}
+.ust a{text-decoration:none;padding:.4rem 0}
+.sahne{max-width:76rem;margin:auto;padding:.5rem 0 4rem}
+.giris{padding:0 1.25rem 1.75rem}
+h1{font-size:clamp(3.4rem,17vw,8.6rem);line-height:.84;letter-spacing:-.055em;font-weight:700;margin-left:-.04em}
+.alt{font-size:1.25rem;line-height:1.35;margin-top:1.1rem;max-width:30ch}
+.not{margin-top:.8rem;font-size:.95rem;max-width:44ch;color:#33505a}
+/* reformer */
+.reformer{position:relative;margin:0 .75rem;padding:0 .7rem;border-inline:7px solid var(--celik)}
+.bar{display:grid;grid-template-columns:repeat(6,1fr);background:var(--murekkep);margin-inline:-.7rem;padding:0 .7rem;position:relative;z-index:2}
+.bar button{background:none;border:0;color:#fff;padding:1rem 0 1.15rem;font-size:.86rem;font-weight:600;line-height:1;letter-spacing:-.01em;position:relative;min-width:0}
+.bar button::after{content:"";position:absolute;left:50%;bottom:-11px;width:20px;height:20px;margin-left:-10px;box-sizing:border-box;border-radius:50%;background:var(--r);border:3px solid var(--murekkep)}
+.bar button[aria-pressed=true]{background:#fff;color:var(--murekkep)}
+.bar button:focus-visible{outline-color:#F2B01E;outline-offset:-4px}
+canvas{display:block;width:100%;height:150px}
+.kizak{position:relative;background:var(--deri);color:#fff;border-radius:10px 10px 22px 22px;padding:1.5rem 1.1rem 1.1rem;will-change:transform}
+.omuz::before,.omuz::after{content:"";position:absolute;top:-15px;width:58px;height:30px;border-radius:15px;background:var(--deri2)}
+.omuz::before{left:13%}.omuz::after{right:13%}
+.kim h2{font-size:1.65rem;line-height:1.1;letter-spacing:-.025em}
+.kim p{margin-top:.25rem;color:#c5dadd}
+.cevap{background:var(--kagit);color:var(--murekkep);border-radius:4px;padding:1rem;margin-top:1rem;border-top:6px solid var(--yay)}
+.soru{color:#4a636b;font-size:.95rem}
+.soz{font-size:1.2rem;line-height:1.35;font-weight:500;margin-top:.3rem}
+#liste{margin-top:.9rem}
+#liste div{display:flex;justify-content:space-between;gap:1rem;padding:.42rem 0;border-top:1px solid #d3dcdf}
+#liste dt{flex:none;max-width:55%}#liste dd{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.taslak{background:#E4F1E4;border-radius:12px 12px 12px 2px;padding:.85rem .95rem;margin-top:.9rem}
+.taslak button{margin-top:.7rem;background:var(--murekkep);color:#fff;border:0;border-radius:6px;padding:.6rem 1.1rem;font-weight:600;min-height:44px}
+.taslak .onay:not(:empty){margin-top:.6rem;font-size:.95rem}
+.tekrar{margin-top:.7rem;background:none;border:0;padding:.6rem 0;text-decoration:underline;text-underline-offset:.2em;min-height:44px}
+.sorular{display:flex;flex-direction:column;margin-top:1rem}
+.sorular button{background:none;border:0;border-top:1px solid #2c646c;text-align:left;padding:.72rem 0;min-height:46px;font-size:1.08rem;font-weight:500}
+.sorular button:last-child{border-bottom:1px solid #2c646c}
+.sorular button[aria-current]{color:#8fb5ba}
+.kizak :focus-visible{outline-color:#F2B01E}
+.sor{display:flex;gap:.55rem;margin-top:1.1rem;align-items:center}
+#mik{width:100%;min-height:64px;margin-top:1.1rem;border-radius:8px;border:0;background:#fff;color:var(--deri);display:flex;align-items:center;justify-content:center;gap:.6rem;font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+#mik svg{width:28px}
+#mik[aria-pressed=true]{background:var(--yay);color:#fff;box-shadow:0 0 0 6px #ffffff40}
+.sor input{flex:1;min-width:0;height:52px;border:1px solid #6d989e;border-radius:6px;background:transparent;padding:0 .8rem;color:#fff}
+.sor input::placeholder{color:#b9d0d3}
+.sor [type=submit]{height:52px;border:0;border-radius:6px;background:var(--deri2);padding:0 1rem;font-weight:600}
+.durum:not(:empty){margin-top:.7rem}
+.durum{font-size:.95rem;color:#c5dadd}
+/* alt bölümler */
+.kadro,.kurulum{max-width:76rem;margin:auto;padding:0 1.25rem 4.5rem}
+.kadro h2,.kurulum h2{font-size:clamp(2rem,6vw,3.4rem);line-height:1;letter-spacing:-.04em;max-width:16ch}
+.kadro>p{margin-top:.9rem;max-width:46ch}
+.kadro ul{list-style:none;margin-top:1.6rem}
+.kadro li{padding:.9rem 0;border-top:2px solid var(--celik)}
+.kadro li b{display:block;font-size:1.25rem;letter-spacing:-.02em}
+.kurulum dl{margin-top:1.6rem;display:grid;gap:1.4rem}
+.kurulum dt{font-weight:700;font-size:1.25rem;letter-spacing:-.02em}
+.kurulum dd{max-width:44ch}
+.cagri{margin-top:2.2rem}
+.cagri a{display:inline-block;background:var(--deri);color:#fff;text-decoration:none;font-weight:600;font-size:1.15rem;padding:1.05rem 1.4rem;border-radius:8px}
+footer{background:var(--murekkep);color:#c5dadd;padding:2rem 1.25rem;font-size:.95rem}
+footer p{max-width:76rem;margin:0 auto .6rem}
+@media(min-width:900px){
+ .sahne{display:grid;grid-template-columns:1fr 34rem;gap:3rem;padding:1rem 1.25rem 6rem;align-items:start}
+ .giris{padding:4.5rem 0 0;position:sticky;top:0}
+ h1{font-size:clamp(5rem,10.4vw,8.6rem)}
+ .alt{font-size:1.5rem}
+ .reformer{margin:0;padding:0 1.1rem}.bar{margin-inline:-1.1rem;padding:0 1.1rem}.bar button{font-size:1rem}
+ .kizak{padding:1.8rem 1.6rem 1.4rem}
+ .kadro li{display:grid;grid-template-columns:22rem 1fr}
+ .kurulum dl{grid-template-columns:repeat(3,1fr);gap:2.5rem}
+}
+@media(hover:hover){.sorular button:hover{background:#17525a}.cagri a:hover{background:var(--deri2)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
