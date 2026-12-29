@@ -242,7 +242,7 @@ em{font-style:italic}
 .pk__p{flex-wrap:wrap}
 .pk__from{color:var(--mute);font-size:.85rem;margin-left:-.5rem}
 .pk__c{position:relative}
-.pk__go[href="/dijital-kadrom/"]::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.pk__go[href="/kadrom/"]::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
 .pk__p s{color:var(--mute);font-size:.85rem}
 .pk__c ul{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;gap:.45rem;font-size:.9rem;color:var(--mute)}
 .pk__c li::before{content:"— ";color:var(--silk)}

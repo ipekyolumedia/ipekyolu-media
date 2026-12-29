@@ -103,7 +103,7 @@
     }
     function dugme(p) {
       return /kadro/i.test(p.title || '')
-        ? '<a class="pk__go" href="/dijital-kadrom/">Dijital Kadrom’u incele →</a>'
+        ? '<a class="pk__go" href="/kadrom/">Dijital Kadrom’u incele →</a>'
         : '<a class="pk__go" data-pack="' + esc(p.title) + '" href="#teklif">Bu paketi seç →</a>';
     }
     /* CRM'de hâlâ 2026-12-29 öncesi liste (ilk paket 8.900 TL) duruyorsa sayfadaki güncel paketler kalır.
