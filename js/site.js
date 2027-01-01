@@ -169,6 +169,8 @@ function ipkInit() {
     window.addEventListener('scroll', upd, { passive: true }); upd();
   } else if (steps) { steps.style.setProperty('--sp', 1); }
 
+  if (window.ipkPaketler) ipkPaketler();
+
   /* Package pick → form */
   var sel = document.getElementById('f-hz');
   document.querySelectorAll('.pk__go').forEach(function (a) {

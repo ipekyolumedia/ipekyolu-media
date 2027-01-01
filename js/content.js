@@ -101,18 +101,13 @@
       var m = /^(.*?TL)(\S.*|\s+\S.*)$/.exec(String(s || '').trim());
       return m ? '<b>' + esc(m[1]) + '</b><span class="pk__from">' + esc(m[2].trim()) + '</span>' : '<b>' + esc(s) + '</b>';
     }
-    function dugme(p) {
-      return /kadro/i.test(p.title || '')
-        ? '<a class="pk__go" href="/kadrom/">Dijital Kadrom’u incele →</a>'
-        : '<a class="pk__go" data-pack="' + esc(p.title) + '" href="#teklif">Bu paketi seç →</a>';
-    }
-    /* CRM'de hâlâ 2026-12-29 öncesi liste (ilk paket 8.900 TL) duruyorsa sayfadaki güncel paketler kalır.
-       CRM'de paketler kaydedilince bu koşul kendiliğinden devreden çıkar. */
-    var eski = /^8\.900/.test(String((list(pk.items)[0] || {}).price || '').trim());
+    function madde(f) { return '<li' + (/^Not:/.test(f) ? ' class="pk__n"' : '') + '>' + esc(f) + '</li>'; }
+    /* CRM'de (ya da tarayıcı önbelleğinde) 2027-01-01 öncesi liste duruyorsa sayfadaki güncel paketler kalır. */
+    var eski = list(pk.items).some(function (p) { return /^(Web Sitesi \+ Dijital Kadro|Dijital Varlık \/)/.test(String(p.title || '')); });
     if (!eski) {
     set('#pak-t', em(pk.title)); set('#paketler .sub', esc(pk.sub));
     set('#paketler .pk', list(pk.items).map(function (p) {
-      return '<article class="pk__c' + (p.highlight ? ' pk__c--hl' : '') + ' rv"><p class="pk__k">' + esc(p.kicker) + '</p><h3>' + esc(p.title) + '</h3><p class="pk__d">' + esc(p.desc) + '</p><p class="pk__p">' + fiyat(p.price) + (String(p.old || '').trim() ? '<s>' + esc(p.old) + '</s>' : '') + '</p><ul>' + filled(p.features).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' + dugme(p) + '</article>';
+      return '<article class="pk__c' + (p.highlight ? ' pk__c--hl' : '') + ' rv"><p class="pk__k">' + esc(p.kicker) + '</p><h3>' + esc(p.title) + '</h3><p class="pk__d">' + esc(p.desc) + '</p><p class="pk__p">' + fiyat(p.price) + (String(p.old || '').trim() ? '<s>' + esc(p.old) + '</s>' : '') + '</p><ul>' + filled(p.features).map(madde).join('') + '</ul><a class="pk__go" data-pack="' + esc(p.title) + '" href="#teklif">Bu paketi seç →</a></article>';
     }).join(''));
     var more = $('.pk__more');
     if (more) { if (String(pk.more || '').trim()) more.innerHTML = esc(pk.more); else more.remove(); }
