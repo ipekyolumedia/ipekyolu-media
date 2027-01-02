@@ -251,10 +251,12 @@ em{font-style:italic}
 .pk__c li.pk__n{margin-top:.5rem;padding-top:.8rem;border-top:1px solid var(--line);font-size:.82rem}
 .pk__c li.pk__n::before{content:none}
 .pk__x{display:grid;margin:0 0 1.3rem;border-top:1px solid var(--line)}
-.pk__x button{display:flex;justify-content:space-between;gap:.6rem;padding:.8rem 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--gold);font:600 .88rem/1.35 var(--sans);text-align:left;cursor:pointer}
+.pk__x button,.pk__x a{display:flex;justify-content:space-between;gap:.6rem;padding:.8rem 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--gold);font:600 .88rem/1.35 var(--sans);text-align:left;cursor:pointer}
 .pk__x button::after{content:"+";font-weight:400;font-size:1.15rem;line-height:1}
 .pk__x button[aria-expanded="true"]::after{content:"–"}
-.pk__x button:hover{color:var(--ivory)}
+.pk__x a{text-decoration:none}
+.pk__x a::after{content:"→";font-weight:400;line-height:1.35}
+.pk__x button:hover,.pk__x a:hover{color:var(--ivory)}
 
 /* Paket ayrıntıları (kartların altında açılır) */
 .pd{grid-column:1/-1;border:1px solid var(--line);border-radius:var(--r);background:var(--ink2);padding:clamp(1.4rem,3vw,2.4rem);scroll-margin-top:90px}

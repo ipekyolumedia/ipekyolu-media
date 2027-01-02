@@ -140,6 +140,11 @@
       kutu.className = 'pk__x';
       ['avantaj', 'kadro', 'kapsam'].forEach(function (k) {
         if ((k === 'avantaj' && !p.avantaj) || (k === 'kadro' && t !== 'kadro')) return;
+        if (k === 'kadro') { /* seçim robotlu kadro sayfasında yapılır */
+          var y = document.createElement('a');
+          y.href = '/kadrom/#kadro'; y.textContent = ADLAR[k]; kutu.appendChild(y);
+          return;
+        }
         var id = 'pd-' + t + '-' + k, b = document.createElement('button'), d = document.createElement('div');
         b.type = 'button'; b.textContent = ADLAR[k]; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id);
         d.className = 'pd'; d.id = id; d.hidden = true; d.setAttribute('role', 'region'); d.setAttribute('aria-label', ad + ': ' + BASLIK[k]);
