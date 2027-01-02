@@ -1,9 +1,8 @@
 import {SEKTOR, ORTAK_ALAN, KOMUT, IZ, QUIZ} from './veri.js';
-import {DEMO, kadroKur, kadroSektorSec, kadroSektoru, kadroAdlari} from './kadro.js';
+import {DEMO, kadroKur, kadroSektorSec, kadroSektoru, kadroAdlari} from './kadro.js?v=3';
 
 const WA = '905415351229';
 const TEMA = {pilates:'#F58FA6', avukat:'#8FB2E3', anaokulu:'#62CBA6'};
-const SIRA = ['mudur','resepsiyon','takvim','kasa','pazarlama','takip','ekstra'];
 const ORNEK_KISI = {pilates:'Zeynep Hanım', avukat:'Mehmet Bey', anaokulu:'Canan Hanım'};
 const VIDEO = {pilates:'https://d2ol7oe51mr4n9.cloudfront.net/user_3J15TAMGgWZ1uGCLpMstPVzZDlV/4abc2bcd-e492-4a27-900d-5b763935b58e.mp4', avukat:'https://d2ol7oe51mr4n9.cloudfront.net/user_3J15TAMGgWZ1uGCLpMstPVzZDlV/c7526d94-fda7-4f45-888d-fc102304cfb3.mp4', anaokulu:'https://d2ol7oe51mr4n9.cloudfront.net/user_3J15TAMGgWZ1uGCLpMstPVzZDlV/751e2074-897e-4c3b-907a-6374521d6c1e.mp4'};
 const $ = s => document.querySelector(s);
@@ -103,16 +102,6 @@ function sonIs(bas){
   $('#sonis-ne').textContent = doldur(m);
 }
 if (!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(() => { if (!document.hidden && !$('#sonis').matches(':hover,:focus')) sonIs(); }, 5200);
-
-/* ---------- ekip ---------- */
-function kartlar(){
-  const S = SEKTOR[sek];
-  $('#kartlar').innerHTML = SIRA.map(id => {
-    const [ad, is] = S.ajan[id], g = S.gun.find(x => x[1] === id);
-    const ilk = g ? doldur(g[2]).replace(/^Günaydın.*?(?<!Av)[.!]\s*/, "").match(/^.*?[.!?](?=\s+[A-ZÇĞİÖŞÜ]|$)/)?.[0] || doldur(g[2]) : '';
-    return `<article class="kisi"><h3>${ad}</h3><p>${is}</p>${g ? `<p class="is"><time>${g[0]}</time><span>${esc(ilk)}</span></p>` : ''}</article>`;
-  }).join('');
-}
 
 /* ---------- video ---------- */
 function video(){
@@ -275,23 +264,42 @@ function unvan(h){
   if (h < 20) return ['Gece Vardiyası Kahramanı','Mesai bitince ikinci vardiyanız başlıyor. O vardiyayı ekip devralsın.'];
   return ['Tek Kişilik Orkestra','Her enstrümanı siz çalıyorsunuz. Ekip gelsin, siz şefliğe geçin.'];
 }
-function quiz(){
+const sakin = matchMedia('(prefers-reduced-motion:reduce)');
+let botZaman;
+function bot(hal, yazi, sonra){
+  clearTimeout(botZaman); $('#bot').dataset.hal = hal; $('#botdurum').textContent = yazi;
+  if (sonra) botZaman = setTimeout(() => bot('bekle', 'Sizi dinliyor'), sonra);
+}
+const harfler = s => `<span class="gizli">${esc(s)}</span><span aria-hidden="true">${[...s].map((c, i) => `<i class="harf" style="--i:${i}">${esc(c)}</i>`).join('')}</span>`;
+const tambur = n => [...String(n)].map((c, i) => `<span class="tambur" style="--n:${+c + 10};--i:${i}"><span>${Array.from({length:20}, (_, k) => `<i>${k % 10}</i>`).join('')}</span></span>`).join('');
+function quiz(konus = true){
   const el = $('#quizk');
-  if (qi >= QUIZ.length){
-    const h = saatHesapla(qcev), [u, m] = unvan(h);
-    el.innerHTML = `<div class="sonuc"><span class="saat">${h} saat</span><span class="unvan">${u}</span><p>${m} Haftada yaklaşık ${h} saat, yılda ${Math.round(h*48/8)} iş günü eder.</p><div class="tus"><a class="d koyu" data-wa href="#">Bu saatleri geri almak istiyorum</a><button class="d cizgi" type="button" id="tekrar">Yeniden çöz</button></div><p class="kucuk">"Bir gününüz" kısmı cevaplarınıza göre güncellendi.</p></div>`;
-    quizSonuc = {...qcev, saat:h, unvan:u}; sakla.yaz('quiz', quizSonuc);
-    degisen = new Set(['mesaj','gece','ogle','gunders']); cizelge(); waGuncelle();
-    return;
-  }
+  if (qi >= QUIZ.length) return hesapla();
   const q = QUIZ[qi];
-  el.innerHTML = `<div class="ilerle" aria-hidden="true">${QUIZ.map((_, i) => `<i class="${i<=qi?'dolu':''}"></i>`).join('')}</div><h3>${esc(q.s)}</h3><div class="cevaplar">${q.a.map(([, t], i) => `<button type="button" data-c="${i}">${esc(t)}</button>`).join('')}</div><p class="kucuk">Soru ${qi+1} / ${QUIZ.length}</p>`;
+  el.innerHTML = `<div class="ilerle" aria-hidden="true">${QUIZ.map((_, i) => `<i class="${i<=qi?'dolu':''}"></i>`).join('')}</div><h3>${harfler(q.s)}</h3><div class="cevaplar">${q.a.map(([, t], i) => `<button type="button" data-c="${i}" style="--i:${i}">${esc(t)}</button>`).join('')}</div><p class="kucuk">Soru ${qi+1} / ${QUIZ.length}</p>`;
+  if (konus) bot('konus', 'Soruyor', q.s.length * 16 + 200);
+}
+function hesapla(){
+  const el = $('#quizk'), isler = ['Mesajlar sayılıyor','Randevular sıralanıyor','Ödemeler toplanıyor','Saatler hesaplanıyor'];
+  bot('hesap', 'Hesaplıyor');
+  el.innerHTML = `<div class="hesap" role="status"><span class="gizli">Hesaplanıyor</span>${isler.map((x, i) => `<p aria-hidden="true" style="--i:${i}"><span>${x}</span><i></i></p>`).join('')}</div>`;
+  setTimeout(sonuc, sakin.matches ? 0 : 1700);
+}
+function sonuc(){
+  const h = saatHesapla(qcev), [u, m] = unvan(h), el = $('#quizk');
+  bot('bitti', 'Hesap tamam');
+  el.innerHTML = `<div class="sonuc" tabindex="-1"><span class="saat"><span class="gizli">${h} saat</span><span aria-hidden="true">${tambur(h)}<em>saat</em></span></span><span class="unvan">${u}</span><p>${m} Haftada yaklaşık ${h} saat, yılda ${Math.round(h*48/8)} iş günü eder.</p><div class="tus"><a class="d koyu" data-wa href="#">Bu saatleri geri almak istiyorum</a><button class="d cizgi" type="button" id="tekrar">Yeniden çöz</button></div><p class="kucuk">"Bir gününüz" kısmı cevaplarınıza göre güncellendi.</p></div>`;
+  quizSonuc = {...qcev, saat:h, unvan:u}; sakla.yaz('quiz', quizSonuc);
+  degisen = new Set(['mesaj','gece','ogle','gunders']); cizelge(); waGuncelle();
+  el.firstChild.focus({preventScroll:true});
 }
 $('#quizk').addEventListener('click', e => {
   if (e.target.id === 'tekrar'){ qi = 0; qcev = {}; quiz(); return; }
-  const b = e.target.closest('[data-c]'); if (!b) return;
-  Object.assign(qcev, QUIZ[qi].a[+b.dataset.c][2]); qi++; quiz();
-  $('#quizk').querySelector('button')?.focus({preventScroll:true});
+  const b = e.target.closest('[data-c]'); if (!b || b.disabled) return;
+  Object.assign(qcev, QUIZ[qi].a[+b.dataset.c][2]); qi++;
+  b.classList.add('secti'); document.querySelectorAll('.cevaplar button').forEach(x => x.disabled = true);
+  bot('not', 'Not aldı');
+  setTimeout(() => { quiz(); $('#quizk').querySelector('.cevaplar button')?.focus({preventScroll:true}); }, sakin.matches ? 0 : 380);
 });
 
 /* ---------- WhatsApp ---------- */
@@ -305,7 +313,9 @@ function waGuncelle(){
   document.querySelectorAll('[data-wa]').forEach(a => { a.href = href; a.target = '_blank'; a.rel = 'noopener'; });
 }
 
-function hepsiniCiz(koru){ kapak(); kartlar(); video(); sohbetKur(koru); bilgiForm(); cizelge(); sablon(); waGuncelle(); }
+function hepsiniCiz(koru){ kapak(); video(); sohbetKur(koru); bilgiForm(); cizelge(); sablon(); waGuncelle(); }
 seciciKur(); kadroKur({degisince:waGuncelle, sektorDegisti:kadroSektorDegisti});
 kadroSektorSec(url || Object.values(DEMO).includes(kadroSektoru()) ? DEMO[sek] : kadroSektoru());
-sektorSec(sek, false, true); quiz();
+sektorSec(sek, false, true); quiz(false);
+/* görünür olunca robot ilk soruyu sorar */
+new IntersectionObserver((g, o) => { if (g[0].isIntersecting){ o.disconnect(); if (!qi) quiz(); } }, {threshold:.35}).observe($('#quiz'));

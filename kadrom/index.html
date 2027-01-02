@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://www.ipekyolumedia.com/kadrom/gorsel/kadrom-paylasim.jpg">
 <meta property="og:url" content="https://www.ipekyolumedia.com/kadrom/">
 <link rel="preload" href="font/mona.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=4">
+<link rel="stylesheet" href="stil.css?v=6">
 </head>
 <body data-sektor="pilates">
 <a class="atla" href="#sohbet">Demoya geç</a>
@@ -57,15 +57,37 @@
     <div class="kadro-sol">
       <div class="mini"><div class="kare"><img src="gorsel/kahvehane-1600.webp" width="1600" height="900" loading="lazy" alt=""></div><div class="kare isimler" aria-hidden="true"></div></div>
       <ol class="koltuk" id="koltuk"></ol>
+      <a class="skor" id="skor" href="#kazanc"><span class="skor-ad">Kazanç skoru</span><span><b data-para>0 TL</b> ayda</span><span><b data-saat>0 saat</b> haftada</span><i aria-hidden="true">↓</i></a>
       <div class="kadro-alt"><p id="kadrosay" role="status"></p><a class="d koyu" data-wa href="#">Bu kadroyla görüşme iste</a></div>
     </div>
     <div id="kadroliste"></div>
   </div>
 </section>
 
-<section class="blok" id="ekip" aria-labelledby="ebas">
-  <div class="yan"><h2 id="ebas">Örnek bir ekip iş başında</h2><p>Aşağıdaki demoda yedi kişilik örnek ekip çalışıyor. Her biri sizin onayınızla hareket eder.</p></div>
-  <div class="kartlar" id="kartlar"></div>
+<section class="olcum" aria-label="Kazanç hesabı">
+  <div class="kazanc" id="kazanc">
+    <div class="kazanc-ust">
+      <div><h2>Kadronuzun kazancı</h2><p class="olcum-not" id="kazancnot"></p></div>
+      <dl class="sayac"><div><dt>Maddi kazanç, ayda</dt><dd data-para>0 TL</dd></div><div><dt>Zaman kazancı, haftada</dt><dd data-saat>0 saat</dd></div></dl>
+    </div>
+    <table class="kaztab">
+      <thead><tr><th scope="col">Robot</th><th scope="col">Günde</th><th scope="col">Haftada</th><th scope="col">Ayda</th></tr></thead>
+      <tbody id="kazsatir"></tbody>
+      <tfoot id="kaztoplam"></tfoot>
+    </table>
+    <p class="kazanc-dip">Örnek hesaptır. Her robotun üstlendiği iş günde 2 saat, haftada 5 gün; karşılığı ayda ortalama 40.000 TL maaş sayıldı. Paket ücreti düşülmedi, gerçek sonuç işletmeye göre değişir.</p>
+  </div>
+  <div class="olcum-ic" id="quiz">
+    <div class="bot" id="bot" data-hal="bekle" aria-hidden="true">
+      <div class="bot-kare"><div class="bot-yuz"><img src="gorsel/mudur.webp" width="620" height="465" loading="lazy" alt=""><i class="goz"></i><i class="goz sag"></i></div><i class="tarama"></i></div>
+      <p class="bot-alt"><span id="botdurum">Sizi dinliyor</span><span class="ses"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></p>
+    </div>
+    <div>
+      <h2 id="qbas">Haftada kaç saat kazanırsınız?</h2>
+      <p class="olcum-not">Yukarıdaki tablo ortalama değerlerle hesaplar. Müdür robotun beş sorusunu yanıtlayın, sonucu kendi işinize göre görün.</p>
+      <div class="quiz" id="quizk"></div>
+    </div>
+  </div>
 </section>
 
 <section class="blok iki" aria-labelledby="vbas">
@@ -110,14 +132,6 @@
   </div>
 </section>
 
-<section class="blok iki" id="quiz" aria-labelledby="qbas">
-  <div class="yan">
-    <h2 id="qbas">Haftada kaç saatinizi geri alırsınız?</h2>
-    <p>Beş soru, otuz saniye. Cevaplarınız "Bir gününüz" kısmını da günceller.</p>
-  </div>
-  <div class="quiz" id="quizk"></div>
-</section>
-
 <section class="son" aria-labelledby="cbas">
   <div class="son-ic">
     <h2 id="cbas">15 dakikada kuralım mı?</h2>
@@ -136,6 +150,6 @@
     <p class="alt-not">Bu sayfadaki işletme adları, kişiler ve rakamlar örnektir. Gerçek kurulumda cevaplar işletmenizin kendi bilgilerinden gelir.</p>
   </div>
 </footer>
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=8"></script>
 </body>
 </html>
