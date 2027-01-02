@@ -6,91 +6,117 @@
 <title>Dijital Kadrom: işletmenizin yapay zekâ ekibi | İpekyolu Media</title>
 <meta name="description" content="Pilates stüdyosu, avukatlık bürosu ya da anaokulu: mesajları, randevuları, ödemeleri ve paylaşımları takip eden yedi kişilik yapay zekâ ekibi. Sektörünüzü seçin, demoyu deneyin.">
 <link rel="canonical" href="https://www.ipekyolumedia.com/kadrom/">
-<meta name="theme-color" content="#1A1240">
+<meta name="theme-color" content="#0B0D0B">
 <meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Dijital Kadrom: işletmenizin yapay zekâ ekibi">
 <meta property="og:description" content="Sektörünüzü seçin; ekibin sizin işinizde bir gününü görün.">
+<meta property="og:image" content="https://www.ipekyolumedia.com/kadrom/gorsel/kadrom-paylasim.jpg">
 <meta property="og:url" content="https://www.ipekyolumedia.com/kadrom/">
 <link rel="preload" href="font/mona.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=1">
+<link rel="stylesheet" href="stil.css?v=3">
 </head>
 <body data-sektor="pilates">
 <a class="atla" href="#sohbet">Demoya geç</a>
+
 <header class="ust">
   <a class="marka" href="https://www.ipekyolumedia.com/">İpekyolu Media</a>
-  <a class="wa ince" data-wa href="#">Ücretsiz görüşme</a>
+  <nav class="menu" aria-label="Sayfa">
+    <a class="d gizli-mobil" href="#sohbet">Demoyu dene</a>
+    <a class="d koyu" data-wa href="#">Ücretsiz görüşme</a>
+  </nav>
 </header>
 
 <main>
 <section class="kapak" aria-labelledby="baslik">
-  <h1 id="baslik">Ekibiniz<br>işbaşında.</h1>
-  <div class="secici" role="radiogroup" aria-label="Sektörünüzü seçin">
-    <p class="soru">İşletmeniz ne?</p>
-    <div class="secenek" id="secenek"></div>
+  <picture class="sahne-g"><source media="(max-width:899px)" srcset="gorsel/kahvehane-1400.webp?v=1"><img src="gorsel/kahvehane.webp?v=1" width="2560" height="1440" fetchpriority="high" alt="Eski bir kahvehanede, tek lambanın aydınlattığı yeşil yuvarlak masada çalışan beş robot; on beş robot da ayakta sırasını bekliyor."></picture>
+  <div class="kapak-bas" id="kapakbas">
+    <h1 id="baslik"><span>Ekibiniz</span> <span>işbaşında</span></h1>
+    <p class="altsatir" id="altsatir"></p>
   </div>
-  <p class="giris" id="giris"></p>
-  <div class="kartlar" id="kartlar" aria-label="Ekip üyeleri"></div>
-  <p class="not">Mesai yok, izin yok. Her biri sizin onayınızla çalışır.</p>
+
+  <div class="secici">
+    <p class="soru" id="soru">İşletmeniz ne?</p>
+    <div class="secenek" id="secenek" role="radiogroup" aria-labelledby="soru"></div>
+    <p class="giris" id="giris"></p>
+  </div>
+
+  <a class="sonis" href="#gun" id="sonis"><span class="etiket"><i></i>Örnek günden</span><b id="sonis-kim"></b><span id="sonis-ne"></span></a>
 </section>
 
-<section class="blok video-blok" aria-labelledby="vbas">
-  <div class="yazi">
-    <h2 id="vbas">30 saniyede</h2>
-    <p id="vmetin">Gece gelen mesajdan sabahki özete kadar, ekibin bir gecesi.</p>
-  </div>
-  <div class="telefon"><video id="video" muted playsinline loop preload="metadata" aria-label="Dijital Kadrom tanıtım videosu"></video><button class="ses" id="ses" type="button" aria-pressed="false">Sesi aç</button></div>
+<section class="blok" id="ekip" aria-labelledby="ebas">
+  <div class="yan"><h2 id="ebas">Kadroda kimler var</h2><p>Mesai yok, izin yok. Her biri sizin onayınızla çalışır.</p></div>
+  <div class="kartlar" id="kartlar"></div>
 </section>
 
-<section class="blok sohbet-blok" id="sohbet" aria-labelledby="sbas">
-  <div class="yazi">
+<section class="blok iki" aria-labelledby="vbas">
+  <div class="yan">
+    <h2 id="vbas">30 saniyede bir gece</h2>
+    <p id="vmetin"></p>
+    <button class="d cizgi" id="ses" type="button" aria-pressed="false">Sesi aç</button>
+  </div>
+  <div class="sahne"><div class="telefon"><video id="video" muted playsinline loop preload="metadata" aria-label="Dijital Kadrom tanıtım videosu"></video></div></div>
+</section>
+
+<section class="blok iki" id="sohbet" aria-labelledby="sbas">
+  <div class="yan">
     <h2 id="sbas">Müşteriniz soruyor</h2>
-    <p>Asistan, işletmenizin bilgileriyle cevap verir. Soru başka bir sektörden gelirse bunu fark eder. "Hatırlatma mesajı yaz" ya da "bugün ne yaptınız?" diye de sorabilirsiniz.</p>
+    <p>Asistan, işletmenizin bilgileriyle cevap verir. "Hatırlatma mesajı yaz" ya da "bugün ne yaptınız?" diye de sorabilirsiniz.</p>
   </div>
   <div class="panel">
-    <div class="panel-ust"><span class="nokta"></span><b id="pisim"></b><span id="pdurum">çevrimiçi</span></div>
+    <div class="panel-ust"><b id="pisim"></b><span id="pdurum">çevrimiçi</span></div>
     <div class="akis" id="akis" role="log" aria-live="polite" tabindex="0" aria-label="Sohbet"></div>
     <div class="oneri" id="oneri" role="group" aria-label="Örnek sorular"></div>
     <form id="form" class="yaz"><label class="gizli" for="girdi">Sorunuz</label><input id="girdi" autocomplete="off" enterkeyhint="send" placeholder="Bir soru yazın"><button type="submit">Gönder</button></form>
   </div>
 </section>
 
-<section class="blok gun-blok" id="gun" aria-labelledby="gbas">
-  <div class="yazi">
+<section class="blok iki" id="gun" aria-labelledby="gbas">
+  <div class="yan">
     <h2 id="gbas">Bir gününüz</h2>
-    <p id="gmetin">Hiçbir şey girmeseniz de ekip örnek bir işletmeyle çalışıyor. Bilgilerinizi girerseniz gün sizin işletmenizle yeniden yazılır.</p>
+    <p id="gmetin">Örnek bir işletmenin günü. Bilgilerinizi girerseniz gün sizin işletmenizle yeniden yazılır.</p>
     <details class="bilgi" id="bilgi"><summary>İşletmenizi tanıtın</summary><form id="bform"></form><p class="kucuk">Bilgiler sadece bu tarayıcıda kalır, bize gönderilmez.</p></details>
   </div>
   <ol class="cizelge" id="cizelge"></ol>
 </section>
 
-<section class="blok sablon-blok" aria-labelledby="tbas">
-  <div class="yazi">
+<section class="blok iki" aria-labelledby="tbas">
+  <div class="yan">
     <h2 id="tbas">Hazır metinler</h2>
-    <p id="tmetin">Ekip her mesajı sizin dilinizde yazar, siz onaylarsınız. Her türden iki örnek:</p>
+    <p id="tmetin">Ekip her mesajı sizin dilinizde yazar, siz onaylarsınız.</p>
   </div>
   <div class="sablonlar">
-    <div class="sekme" role="tablist" id="sekme"></div>
-    <div id="sablon" role="tabpanel"></div>
+    <div class="sekme" role="tablist" id="sekme" aria-label="Metin türü"></div>
+    <div id="sablon" class="metinler" role="tabpanel"></div>
   </div>
 </section>
 
-<section class="blok quiz-blok" id="quiz" aria-labelledby="qbas">
-  <div class="yazi">
+<section class="blok iki" id="quiz" aria-labelledby="qbas">
+  <div class="yan">
     <h2 id="qbas">Haftada kaç saatinizi geri alırsınız?</h2>
-    <p>Beş soru, otuz saniye. Cevaplarınız yukarıdaki "Bir gününüz" kısmını da günceller.</p>
+    <p>Beş soru, otuz saniye. Cevaplarınız "Bir gününüz" kısmını da günceller.</p>
   </div>
   <div class="quiz" id="quizk"></div>
 </section>
 
 <section class="son" aria-labelledby="cbas">
-  <h2 id="cbas">15 dakikada kuralım mı?</h2>
-  <p>Ücretsiz görüşmede işletmenize uygun ekibi birlikte seçeriz. Kurulumu yerinde ya da uzaktan yapıyoruz.</p>
-  <a class="wa buyuk" data-wa href="#">15 dakikalık ücretsiz kurulum görüşmesi</a>
-  <p class="kucuk">WhatsApp'ta hazır bir mesajla açılır.</p>
+  <div class="son-ic">
+    <h2 id="cbas">15 dakikada kuralım mı?</h2>
+    <p>Ücretsiz görüşmede işletmenize uygun ekibi birlikte seçeriz. Kurulumu yerinde ya da uzaktan yapıyoruz.</p>
+    <p class="soru2" id="soru2">Önce hangi iş hafiflesin?</p>
+    <div class="secenek" id="oncelik" role="group" aria-labelledby="soru2"></div>
+    <a class="d koyu buyuk" data-wa href="#">WhatsApp'tan ücretsiz görüşme iste</a>
+    <p class="kucuk">Seçimlerinizle hazırlanmış bir mesaj açılır, göndermeden düzenleyebilirsiniz.</p>
+  </div>
 </section>
 </main>
 
-<footer class="alt"><p>Bu sayfa bir demodur; işletme adları, kişiler ve rakamlar örnektir. Gerçek kurulumda cevaplar işletmenizin kendi bilgilerinden gelir.</p><p><a href="https://www.ipekyolumedia.com/">İpekyolu Media</a> · <a href="../politika.html">Gizlilik</a></p></footer>
-<script type="module" src="app.js?v=3"></script>
+<footer class="alt">
+  <div class="alt-ic">
+    <p class="alt-ad">İpekyolu Media</p>
+    <nav aria-label="Alt menü"><a href="https://www.ipekyolumedia.com/">Ana sayfa</a><a href="https://www.ipekyolumedia.com/#paketler">Paketler</a><a href="../politika.html">Gizlilik</a><a data-wa href="#">WhatsApp</a></nav>
+    <p class="alt-not">Bu sayfadaki işletme adları, kişiler ve rakamlar örnektir. Gerçek kurulumda cevaplar işletmenizin kendi bilgilerinden gelir.</p>
+  </div>
+</footer>
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 import {SEKTOR, ORTAK_ALAN, KOMUT, IZ, QUIZ} from './veri.js';
 
 const WA = '905415351229';
-const RENK = {mudur:'#FFB627',resepsiyon:'#4C7DFF',takvim:'#A66BFF',kasa:'#1FC98B',pazarlama:'#FF6FB1',takip:'#FF8A3D',ekstra:'#5BD1E6'};
+const TEMA = {pilates:'#F58FA6', avukat:'#8FB2E3', anaokulu:'#62CBA6'};
 const SIRA = ['mudur','resepsiyon','takvim','kasa','pazarlama','takip','ekstra'];
 const ORNEK_KISI = {pilates:'Zeynep Hanım', avukat:'Mehmet Bey', anaokulu:'Canan Hanım'};
 const VIDEO = {pilates:'https://d2ol7oe51mr4n9.cloudfront.net/user_3J15TAMGgWZ1uGCLpMstPVzZDlV/4abc2bcd-e492-4a27-900d-5b763935b58e.mp4', avukat:'https://d2ol7oe51mr4n9.cloudfront.net/user_3J15TAMGgWZ1uGCLpMstPVzZDlV/c7526d94-fda7-4f45-888d-fc102304cfb3.mp4', anaokulu:'https://d2ol7oe51mr4n9.cloudfront.net/user_3J15TAMGgWZ1uGCLpMstPVzZDlV/751e2074-897e-4c3b-907a-6374521d6c1e.mp4'};
@@ -57,29 +57,51 @@ function seciciKur(){
 function sektorSec(s, sohbetiKoru = false){
   sek = s; sakla.yaz('sektor', s);
   document.body.dataset.sektor = s;
-  document.documentElement.style.setProperty('--s', SEKTOR[s].renk);
+  document.documentElement.style.setProperty('--s', TEMA[s]);
   document.querySelectorAll('#secenek button').forEach(b => b.setAttribute('aria-checked', b.dataset.s === s));
   degisen.clear();
   hepsiniCiz(sohbetiKoru);
 }
 
-/* ---------- kartlar ---------- */
+/* ---------- kapak ---------- */
+function kapak(){
+  const S = SEKTOR[sek];
+  $('#altsatir').textContent = `${S.ad} için yedi kişilik yapay zekâ ekibi`;
+  $('#giris').textContent = 'Mesajları, randevuları, ödemeleri ve paylaşımları takip ederler. Siz sadece onaylarsınız.';
+  sigdir(); sonIs(true);
+}
+/* alt satır, başlıkla aynı genişliğe oturur (geniş ekran) */
+function sigdir(){
+  const p = $('#altsatir'); p.style.fontSize = '';
+  if (!matchMedia('(min-width:900px)').matches) return;
+  const h = [...document.querySelectorAll('h1 span')], g = h[1].getBoundingClientRect().right - h[0].getBoundingClientRect().left;
+  p.style.fontSize = Math.min(50, parseFloat(getComputedStyle(p).fontSize) * g / p.getBoundingClientRect().width) + 'px';
+}
+addEventListener('resize', sigdir); document.fonts?.ready.then(sigdir);
+/* sağ alttaki akış: örnek günün işleri sırayla */
+let isNo = 0;
+function sonIs(bas){
+  const S = SEKTOR[sek]; if (bas) isNo = 1; else isNo = (isNo + 1) % S.gun.length;
+  const [saat, id, m] = S.gun[isNo];
+  $('#sonis-kim').textContent = `${saat} · ${S.ajan[id][0]}`;
+  $('#sonis-ne').textContent = doldur(m);
+}
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(() => { if (!document.hidden && !$('#sonis').matches(':hover,:focus')) sonIs(); }, 5200);
+
+/* ---------- ekip ---------- */
 function kartlar(){
   const S = SEKTOR[sek];
-  $('#giris').textContent = `${S.ad} için yedi kişilik yapay zekâ ekibi. Mesajları, randevuları, ödemeleri ve paylaşımları takip ederler; siz sadece onaylarsınız.`;
-  $('#kartlar').innerHTML = SIRA.map((id, i) => {
-    const [ad, is] = S.ajan[id];
-    const bas = ad.split(/\s+/).filter(w => w !== 've').map(w => w[0]).join('').slice(0,2).toLocaleUpperCase('tr');
-    return `<article class="yaka" style="--a:${RENK[id]};--r:${(i%2?1:-1)*(.6+i%3*.4)}deg;--d:${-i*.7}s"><div class="bas"><span class="ikon" aria-hidden="true">${bas}</span><h3>${ad}</h3></div><p>${is}</p>${id==='ekstra'?'<span class="ek">sektöre özel</span>':''}</article>`;
+  $('#kartlar').innerHTML = SIRA.map(id => {
+    const [ad, is] = S.ajan[id], g = S.gun.find(x => x[1] === id);
+    const ilk = g ? doldur(g[2]).replace(/^Günaydın.*?(?<!Av)[.!]\s*/, "").match(/^.*?[.!?](?=\s+[A-ZÇĞİÖŞÜ]|$)/)?.[0] || doldur(g[2]) : '';
+    return `<article class="kisi"><h3>${ad}</h3><p>${is}</p>${g ? `<p class="is"><time>${g[0]}</time><span>${esc(ilk)}</span></p>` : ''}</article>`;
   }).join('');
 }
 
 /* ---------- video ---------- */
 function video(){
-  const v = $('#video'), src = VIDEO[sek], t = $('.telefon');
+  const v = $('#video'), src = VIDEO[sek];
   $('#vmetin').textContent = `${SEKTOR[sek].video.sorun[2]}. Ekibin bir gecesi, 30 saniyede.`;
-  if (!src){ t.classList.add('bos'); v.removeAttribute('src'); v.load(); return; }
-  t.classList.remove('bos');
   if (v.getAttribute('src') !== src){ v.src = src; v.load(); }
   izleOynat();
 }
@@ -126,15 +148,14 @@ function cevapla(soru){
   if (burada.p > 0) return {tip:'sss', s:sek, i:burada.i};
   return {tip:'yok', s:sek};
 }
-function balon(html, kim, ajan){
+function balon(html, kim){
   const d = document.createElement('div');
   d.className = 'bal ' + kim;
-  if (ajan) d.style.setProperty('--a', RENK[ajan]);
   d.innerHTML = html;
   $('#akis').append(d); $('#akis').scrollTop = 1e6;
   return d;
 }
-function ajanEtiket(s, id){ return `<span class="kim"><i></i>${SEKTOR[s].ajan[id][0]}</span>`; }
+function ajanEtiket(s, id){ return `<span class="kim">${SEKTOR[s].ajan[id][0]}</span>`; }
 async function sor(soru){
   if (!soru.trim()) return;
   balon(esc(soru), 'ben');
@@ -160,7 +181,6 @@ async function sor(soru){
     const yakin = S.sss.slice(0, 3).map(q => `<button class="gec" type="button" data-sor="${esc(q.s)}">${esc(q.s)}</button>`).join(' ');
     h += '<br>' + yakin;
   }
-  y.style.setProperty('--a', RENK[c.tip==='ozet' ? 'mudur' : c.tip==='sablon' ? (c.alt==='kampanya'?'pazarlama':'takip') : 'resepsiyon']);
   y.innerHTML = h; $('#akis').scrollTop = 1e6;
 }
 function sohbetKur(koru){
@@ -203,7 +223,7 @@ document.addEventListener('click', e => {
 });
 function cizelge(){
   const S = SEKTOR[sek];
-  $('#cizelge').innerHTML = S.gun.map(([saat, id, m]) => `<li style="--a:${RENK[id]}"><time>${saat}</time><div><span class="kim">${S.ajan[id][0]}</span><p>${doldur(esc(m), sek, true)}</p></div></li>`).join('');
+  $('#cizelge').innerHTML = S.gun.map(([saat, id, m]) => `<li><time>${saat}</time><div><span class="kim">${S.ajan[id][0]}</span><p>${doldur(esc(m), sek, true)}</p></div></li>`).join('');
 }
 
 /* ---------- şablonlar ---------- */
@@ -213,7 +233,7 @@ function sablon(){
   const ad = {mesaj:'Mesaj', hatirlatma:'Hatırlatma', kampanya: sek==='avukat' ? 'Bilgilendirme' : 'Kampanya'};
   $('#sekme').innerHTML = Object.keys(ad).map(k => `<button type="button" role="tab" data-t="${k}" aria-selected="${k===sekmeAktif}">${ad[k]}</button>`).join('');
   const not = sekmeAktif==='kampanya' && S.kampanyaNotu ? `<p class="ipucu">${esc(S.kampanyaNotu)}</p>` : '';
-  $('#sablon').innerHTML = not + S.sablon[sekmeAktif].map((t, i) => `<div class="metin"><div class="ust2"><span>${i+1}. örnek</span><button type="button" data-kopya="${i}">Kopyala</button></div><p>${esc(doldur(t))}</p></div>`).join('');
+  $('#sablon').innerHTML = not + S.sablon[sekmeAktif].map((t, i) => `<div class="metin"><p>${esc(doldur(t))}</p><button type="button" data-kopya="${i}">Kopyala</button></div>`).join('');
 }
 $('#sekme').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b){ sekmeAktif = b.dataset.t; sablon(); } });
 $('#sablon').addEventListener('click', async e => {
@@ -234,22 +254,22 @@ function saatHesapla(c){
   return Math.max(2, Math.round(mesaj + randevu + gece + odeme + sosyal));
 }
 function unvan(h){
-  if (h < 6) return ['🧭','Düzenli Kaptan','İşler yolunda, ama ekip size yine de her hafta birkaç saat kazandırır.'];
-  if (h < 12) return ['🐙','Çok Kollu Ahtapot','Mesaj, randevu, ödeme… Hepsine yetişiyorsunuz ama kollarınız yoruluyor.'];
-  if (h < 20) return ['🦉','Gece Vardiyası Kahramanı','Mesai bitince ikinci vardiyanız başlıyor. O vardiyayı ekip devralsın.'];
-  return ['🎻','Tek Kişilik Orkestra','Her enstrümanı siz çalıyorsunuz. Ekip gelsin, siz şefliğe geçin.'];
+  if (h < 6) return ['Düzenli Kaptan','İşler yolunda, ama ekip size yine de her hafta birkaç saat kazandırır.'];
+  if (h < 12) return ['Çok Kollu Ahtapot','Mesaj, randevu, ödeme… Hepsine yetişiyorsunuz ama kollarınız yoruluyor.'];
+  if (h < 20) return ['Gece Vardiyası Kahramanı','Mesai bitince ikinci vardiyanız başlıyor. O vardiyayı ekip devralsın.'];
+  return ['Tek Kişilik Orkestra','Her enstrümanı siz çalıyorsunuz. Ekip gelsin, siz şefliğe geçin.'];
 }
 function quiz(){
   const el = $('#quizk');
   if (qi >= QUIZ.length){
-    const h = saatHesapla(qcev), [e, u, m] = unvan(h);
-    el.innerHTML = `<div class="sonuc"><span class="emoji" aria-hidden="true">${e}</span><span class="saat">${h} saat</span><span class="unvan">${u}</span><p>${m} Haftada yaklaşık ${h} saat, yılda ${Math.round(h*48/8)} iş günü eder.</p><div class="tus"><a class="wa" data-wa href="#">Bu saatleri geri almak istiyorum</a><button class="tekrar" type="button" id="tekrar">Yeniden çöz</button></div><p class="kucuk" style="color:#5B4F8E">"Bir gününüz" kısmı cevaplarınıza göre güncellendi.</p></div>`;
+    const h = saatHesapla(qcev), [u, m] = unvan(h);
+    el.innerHTML = `<div class="sonuc"><span class="saat">${h} saat</span><span class="unvan">${u}</span><p>${m} Haftada yaklaşık ${h} saat, yılda ${Math.round(h*48/8)} iş günü eder.</p><div class="tus"><a class="d koyu" data-wa href="#">Bu saatleri geri almak istiyorum</a><button class="d cizgi" type="button" id="tekrar">Yeniden çöz</button></div><p class="kucuk">"Bir gününüz" kısmı cevaplarınıza göre güncellendi.</p></div>`;
     quizSonuc = {...qcev, saat:h, unvan:u}; sakla.yaz('quiz', quizSonuc);
     degisen = new Set(['mesaj','gece','ogle','gunders']); cizelge(); waGuncelle();
     return;
   }
   const q = QUIZ[qi];
-  el.innerHTML = `<div class="ilerle" aria-hidden="true">${QUIZ.map((_, i) => `<i class="${i<=qi?'dolu':''}"></i>`).join('')}</div><h3>${esc(q.s)}</h3><div class="cevaplar">${q.a.map(([e, t], i) => `<button type="button" data-c="${i}"><span aria-hidden="true">${e}</span>${esc(t)}</button>`).join('')}</div><p class="kucuk" style="margin-top:auto;padding-top:1rem;color:#5B4F8E">Soru ${qi+1} / ${QUIZ.length}</p>`;
+  el.innerHTML = `<div class="ilerle" aria-hidden="true">${QUIZ.map((_, i) => `<i class="${i<=qi?'dolu':''}"></i>`).join('')}</div><h3>${esc(q.s)}</h3><div class="cevaplar">${q.a.map(([, t], i) => `<button type="button" data-c="${i}">${esc(t)}</button>`).join('')}</div><p class="kucuk">Soru ${qi+1} / ${QUIZ.length}</p>`;
 }
 $('#quizk').addEventListener('click', e => {
   if (e.target.id === 'tekrar'){ qi = 0; qcev = {}; quiz(); return; }
@@ -259,13 +279,24 @@ $('#quizk').addEventListener('click', e => {
 });
 
 /* ---------- WhatsApp ---------- */
+const oncelik = new Set();
+function oncelikCiz(){
+  const S = SEKTOR[sek];
+  $('#oncelik').innerHTML = SIRA.slice(1).map(id => `<button type="button" data-o="${id}" aria-pressed="${oncelik.has(id)}">${S.ajan[id][0]}</button>`).join('');
+}
+$('#oncelik').addEventListener('click', e => {
+  const b = e.target.closest('[data-o]'); if (!b) return;
+  oncelik.has(b.dataset.o) ? oncelik.delete(b.dataset.o) : oncelik.add(b.dataset.o);
+  b.setAttribute('aria-pressed', oncelik.has(b.dataset.o)); waGuncelle();
+});
 function waGuncelle(){
   const S = SEKTOR[sek], g = girilen[sek] || {};
   let t = `Merhaba İpekyolu Media, ${g.isletme ? g.isletme + ' (' + S.ad.toLocaleLowerCase('tr') + ')' : S.ad.toLocaleLowerCase('tr') + ' işletmem'} için Dijital Kadrom 15 dakikalık ücretsiz kurulum görüşmesi istiyorum.`;
+  if (oncelik.size) t += ` Öncelik: ${[...oncelik].map(id => S.ajan[id][0]).join(', ')}.`;
   if (quizSonuc) t += ` Testte haftada ${quizSonuc.saat} saat çıktı.`;
   const href = `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
   document.querySelectorAll('[data-wa]').forEach(a => { a.href = href; a.target = '_blank'; a.rel = 'noopener'; });
 }
 
-function hepsiniCiz(koru){ kartlar(); video(); sohbetKur(koru); bilgiForm(); cizelge(); sablon(); waGuncelle(); }
+function hepsiniCiz(koru){ kapak(); kartlar(); oncelikCiz(); video(); sohbetKur(koru); bilgiForm(); cizelge(); sablon(); waGuncelle(); }
 seciciKur(); sektorSec(sek); quiz();
