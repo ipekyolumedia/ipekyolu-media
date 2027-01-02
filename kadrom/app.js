@@ -1,4 +1,5 @@
 import {SEKTOR, ORTAK_ALAN, KOMUT, IZ, QUIZ} from './veri.js';
+import {DEMO, kadroKur, kadroSektorSec, kadroSektoru, kadroAdlari} from './kadro.js';
 
 const WA = '905415351229';
 const TEMA = {pilates:'#F58FA6', avukat:'#8FB2E3', anaokulu:'#62CBA6'};
@@ -47,6 +48,7 @@ function doldur(metin, s = sek, isaretle = false){
 function seciciKur(){
   const el = $('#secenek');
   el.innerHTML = Object.entries(SEKTOR).map(([k, S]) => `<button type="button" role="radio" data-s="${k}" aria-checked="${k===sek}">${S.kisa}</button>`).join('');
+  el.insertAdjacentHTML('beforeend', '<a href="#kadro" id="digersek">Diğer</a>');
   el.addEventListener('click', e => { const b = e.target.closest('button'); if (b) sektorSec(b.dataset.s); });
   el.addEventListener('keydown', e => {
     if (!['ArrowRight','ArrowLeft'].includes(e.key)) return;
@@ -54,11 +56,25 @@ function seciciKur(){
     sektorSec(n); el.querySelector(`[data-s="${n}"]`).focus();
   });
 }
-function sektorSec(s, sohbetiKoru = false){
+/* demosu olmayan sektörlerde yalnızca kadro ve açılış değişir */
+const demoMu = () => DEMO[sek] === kadroSektoru();
+function digerCiz(){
+  const d = !demoMu();
+  document.querySelectorAll('#secenek button').forEach(b => b.setAttribute('aria-checked', !d && b.dataset.s === sek));
+  document.body.classList.toggle('diger', d);
+  $('#digersek').textContent = d ? kadroSektoru() : 'Diğer'; $('#digersek').classList.toggle('secik', d);
+}
+function kadroSektorDegisti(ad){
+  const k = Object.keys(DEMO).find(x => DEMO[x] === ad);
+  if (k) return sektorSec(k);
+  kadroSektorSec(ad); digerCiz(); kapak(); waGuncelle();
+}
+function sektorSec(s, sohbetiKoru = false, kadroyuKoru = false){
+  if (!kadroyuKoru) kadroSektorSec(DEMO[s]);
   sek = s; sakla.yaz('sektor', s);
   document.body.dataset.sektor = s;
   document.documentElement.style.setProperty('--s', TEMA[s]);
-  document.querySelectorAll('#secenek button').forEach(b => b.setAttribute('aria-checked', b.dataset.s === s));
+  digerCiz();
   degisen.clear();
   hepsiniCiz(sohbetiKoru);
 }
@@ -66,7 +82,7 @@ function sektorSec(s, sohbetiKoru = false){
 /* ---------- kapak ---------- */
 function kapak(){
   const S = SEKTOR[sek];
-  $('#altsatir').textContent = `${S.ad} için yedi kişilik yapay zekâ ekibi`;
+  $('#altsatir').textContent = `${demoMu() ? S.ad : kadroSektoru()} için yapay zekâ ekibi`;
   $('#giris').textContent = 'Mesajları, randevuları, ödemeleri ve paylaşımları takip ederler. Siz sadece onaylarsınız.';
   sigdir(); sonIs(true);
 }
@@ -279,24 +295,17 @@ $('#quizk').addEventListener('click', e => {
 });
 
 /* ---------- WhatsApp ---------- */
-const oncelik = new Set();
-function oncelikCiz(){
-  const S = SEKTOR[sek];
-  $('#oncelik').innerHTML = SIRA.slice(1).map(id => `<button type="button" data-o="${id}" aria-pressed="${oncelik.has(id)}">${S.ajan[id][0]}</button>`).join('');
-}
-$('#oncelik').addEventListener('click', e => {
-  const b = e.target.closest('[data-o]'); if (!b) return;
-  oncelik.has(b.dataset.o) ? oncelik.delete(b.dataset.o) : oncelik.add(b.dataset.o);
-  b.setAttribute('aria-pressed', oncelik.has(b.dataset.o)); waGuncelle();
-});
 function waGuncelle(){
   const S = SEKTOR[sek], g = girilen[sek] || {};
   let t = `Merhaba İpekyolu Media, ${g.isletme ? g.isletme + ' (' + S.ad.toLocaleLowerCase('tr') + ')' : S.ad.toLocaleLowerCase('tr') + ' işletmem'} için Dijital Kadrom 15 dakikalık ücretsiz kurulum görüşmesi istiyorum.`;
-  if (oncelik.size) t += ` Öncelik: ${[...oncelik].map(id => S.ajan[id][0]).join(', ')}.`;
+  if (!demoMu()) t = `Merhaba İpekyolu Media, işletmem (${kadroSektoru()}) için Dijital Kadrom 15 dakikalık ücretsiz kurulum görüşmesi istiyorum.`;
+  const kd = kadroAdlari(); if (kd.length) t += ` Seçtiğim dijital kadro: ${kd.join(', ')}.`;
   if (quizSonuc) t += ` Testte haftada ${quizSonuc.saat} saat çıktı.`;
   const href = `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
   document.querySelectorAll('[data-wa]').forEach(a => { a.href = href; a.target = '_blank'; a.rel = 'noopener'; });
 }
 
-function hepsiniCiz(koru){ kapak(); kartlar(); oncelikCiz(); video(); sohbetKur(koru); bilgiForm(); cizelge(); sablon(); waGuncelle(); }
-seciciKur(); sektorSec(sek); quiz();
+function hepsiniCiz(koru){ kapak(); kartlar(); video(); sohbetKur(koru); bilgiForm(); cizelge(); sablon(); waGuncelle(); }
+seciciKur(); kadroKur({degisince:waGuncelle, sektorDegisti:kadroSektorDegisti});
+kadroSektorSec(url || Object.values(DEMO).includes(kadroSektoru()) ? DEMO[sek] : kadroSektoru());
+sektorSec(sek, false, true); quiz();

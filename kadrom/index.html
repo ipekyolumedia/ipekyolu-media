@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://www.ipekyolumedia.com/kadrom/gorsel/kadrom-paylasim.jpg">
 <meta property="og:url" content="https://www.ipekyolumedia.com/kadrom/">
 <link rel="preload" href="font/mona.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=3">
+<link rel="stylesheet" href="stil.css?v=4">
 </head>
 <body data-sektor="pilates">
 <a class="atla" href="#sohbet">Demoya geç</a>
@@ -28,7 +28,11 @@
 
 <main>
 <section class="kapak" aria-labelledby="baslik">
-  <picture class="sahne-g"><source media="(max-width:899px)" srcset="gorsel/kahvehane-1400.webp?v=1"><img src="gorsel/kahvehane.webp?v=1" width="2560" height="1440" fetchpriority="high" alt="Eski bir kahvehanede, tek lambanın aydınlattığı yeşil yuvarlak masada çalışan beş robot; on beş robot da ayakta sırasını bekliyor."></picture>
+  <div class="sahne-g">
+    <div class="kare"><picture><source media="(max-width:899px)" srcset="gorsel/kahvehane-1600.webp"><img src="gorsel/kahvehane.webp?v=1" width="2560" height="1440" fetchpriority="high" alt="Eski bir kahvehanede, tek lambanın aydınlattığı yeşil yuvarlak masada çalışan beş robot; on beş robot da ayakta sırasını bekliyor."></picture></div>
+    <div class="perde"></div>
+    <div class="kare isimler" aria-hidden="true"></div>
+  </div>
   <div class="kapak-bas" id="kapakbas">
     <h1 id="baslik"><span>Ekibiniz</span> <span>işbaşında</span></h1>
     <p class="altsatir" id="altsatir"></p>
@@ -38,13 +42,29 @@
     <p class="soru" id="soru">İşletmeniz ne?</p>
     <div class="secenek" id="secenek" role="radiogroup" aria-labelledby="soru"></div>
     <p class="giris" id="giris"></p>
+    <a class="d kadrogit" id="kadrogit" href="#kadro" aria-live="polite"></a>
   </div>
 
   <a class="sonis" href="#gun" id="sonis"><span class="etiket"><i></i>Örnek günden</span><b id="sonis-kim"></b><span id="sonis-ne"></span></a>
 </section>
 
+<section class="blok" id="kadro" aria-labelledby="kbas">
+  <div class="kadro-bas">
+    <div class="yan"><h2 id="kbas">Dijital kadronuzu seçin</h2><p>Pakette beş ajan var. Listeden ya da görseldeki robotlardan seçin; seçtiğiniz robot aydınlanır. Karar veremezseniz görüşmede birlikte belirleriz.</p></div>
+    <label class="sekl" for="kadrosek">Sektörünüz<select id="kadrosek"></select></label>
+  </div>
+  <div class="kadro">
+    <div class="kadro-sol">
+      <div class="mini"><div class="kare"><img src="gorsel/kahvehane-1600.webp" width="1600" height="900" loading="lazy" alt=""></div><div class="kare isimler" aria-hidden="true"></div></div>
+      <ol class="koltuk" id="koltuk"></ol>
+      <div class="kadro-alt"><p id="kadrosay" role="status"></p><a class="d koyu" data-wa href="#">Bu kadroyla görüşme iste</a></div>
+    </div>
+    <div id="kadroliste"></div>
+  </div>
+</section>
+
 <section class="blok" id="ekip" aria-labelledby="ebas">
-  <div class="yan"><h2 id="ebas">Kadroda kimler var</h2><p>Mesai yok, izin yok. Her biri sizin onayınızla çalışır.</p></div>
+  <div class="yan"><h2 id="ebas">Örnek bir ekip iş başında</h2><p>Aşağıdaki demoda yedi kişilik örnek ekip çalışıyor. Her biri sizin onayınızla hareket eder.</p></div>
   <div class="kartlar" id="kartlar"></div>
 </section>
 
@@ -102,8 +122,7 @@
   <div class="son-ic">
     <h2 id="cbas">15 dakikada kuralım mı?</h2>
     <p>Ücretsiz görüşmede işletmenize uygun ekibi birlikte seçeriz. Kurulumu yerinde ya da uzaktan yapıyoruz.</p>
-    <p class="soru2" id="soru2">Önce hangi iş hafiflesin?</p>
-    <div class="secenek" id="oncelik" role="group" aria-labelledby="soru2"></div>
+    <p class="sonkadro" id="sonkadro"></p>
     <a class="d koyu buyuk" data-wa href="#">WhatsApp'tan ücretsiz görüşme iste</a>
     <p class="kucuk">Seçimlerinizle hazırlanmış bir mesaj açılır, göndermeden düzenleyebilirsiniz.</p>
   </div>
@@ -117,6 +136,6 @@
     <p class="alt-not">Bu sayfadaki işletme adları, kişiler ve rakamlar örnektir. Gerçek kurulumda cevaplar işletmenizin kendi bilgilerinden gelir.</p>
   </div>
 </footer>
-<script type="module" src="app.js?v=5"></script>
+<script type="module" src="app.js?v=6"></script>
 </body>
 </html>
