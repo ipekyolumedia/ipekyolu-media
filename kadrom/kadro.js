@@ -94,11 +94,10 @@ const yazSkor = n => {
 };
 function kazancCiz(){
   const n = secili.length, ilk = gosterilen, fark = n - ilk;
-  $('#kazancnot').textContent = n ? `${n} robot, günde toplam ${n * GUNDE} saatlik işi üstleniyor.` : 'Yukarıdan bir robot seçin, kazancı buraya eklensin.';
   $('#kazsatir').innerHTML = Array.from({length:EN}, (_, i) => secili[i]
     ? `<tr class="${fark > 0 && i === n - 1 ? 'yeni' : ''}"><th scope="row">${esc(bul(secili[i])[0])}</th><td>${saatY(GUNDE)}</td><td>${saatY(GUNDE * GUN)}</td><td>${tl(MAAS)}</td></tr>`
     : '<tr class="bos"><th scope="row">Boş koltuk</th><td>–</td><td>–</td><td>–</td></tr>').join('');
-  $('#kaztoplam').innerHTML = `<tr><th scope="row">Toplam</th><td>${saatY(n * GUNDE)}</td><td>${saatY(n * GUNDE * GUN)}</td><td>${tl(n * MAAS)}</td></tr><tr class="hafta"><th scope="row" colspan="3">Maddi kazancın haftalık karşılığı, yaklaşık</th><td>${tl(Math.round(n * MAAS * 12 / 52 / 10) * 10)}</td></tr>`;
+  $('#kaztoplam').innerHTML = `<tr><th scope="row">Toplam</th><td>${saatY(n * GUNDE)}</td><td>${saatY(n * GUNDE * GUN)}</td><td>${tl(n * MAAS)}</td></tr><tr class="hafta"><th scope="row" colspan="3">Haftalık karşılığı, yaklaşık</th><td>${tl(Math.round(n * MAAS * 12 / 52 / 10) * 10)}</td></tr>`;
   cancelAnimationFrame(sayim); gosterilen = n;
   if (!fark || matchMedia('(prefers-reduced-motion:reduce)').matches) return yazSkor(n);
   const skor = $('#skor'); skor.querySelector('.arti')?.remove();
@@ -148,7 +147,10 @@ export function kadroKur(c){
     const n = r ? +r.dataset.i : a ? dagit().findIndex(d => d.id === a.dataset.id) : -1;
     bak(n);
   });
-  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(sahneCiz, 120); });
+  /* sol sütun ekrandan uzunsa alt kenarından yapışır, tablo hep görünür */
+  const kol = $('.kadro-kol'), yapis = () => kol.style.setProperty('--ust', Math.min(24, innerHeight - kol.offsetHeight - 16) + 'px');
+  new ResizeObserver(yapis).observe(kol);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { sahneCiz(); yapis(); }, 120); });
   document.fonts?.ready.then(sahneCiz);
   if (innerWidth > 899) (window.requestIdleCallback || setTimeout)(() => Object.keys(DEMO).forEach(s => { new Image().src = new URL(`gorsel/robot-${s}.webp`, import.meta.url).href; }));
 }

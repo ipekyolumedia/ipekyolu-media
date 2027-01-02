@@ -1,5 +1,5 @@
-import {SEKTOR, ORTAK_ALAN, KOMUT, IZ, QUIZ} from './veri.js';
-import {DEMO, kadroKur, kadroSektorSec, kadroSektoru, kadroAdlari} from './kadro.js?v=3';
+import {SEKTOR, ORTAK_ALAN, QUIZ} from './veri.js';
+import {DEMO, kadroKur, kadroSektorSec, kadroSektoru, kadroAdlari} from './kadro.js?v=4';
 
 const WA = '905415351229';
 const TEMA = {pilates:'#F58FA6', avukat:'#8FB2E3', anaokulu:'#62CBA6'};
@@ -7,7 +7,6 @@ const ORNEK_KISI = {pilates:'Zeynep Hanım', avukat:'Mehmet Bey', anaokulu:'Cana
 const VIDEO = {pilates:'https://d2ol7oe51mr4n9.cloudfront.net/user_3J15TAMGgWZ1uGCLpMstPVzZDlV/4abc2bcd-e492-4a27-900d-5b763935b58e.mp4', avukat:'https://d2ol7oe51mr4n9.cloudfront.net/user_3J15TAMGgWZ1uGCLpMstPVzZDlV/c7526d94-fda7-4f45-888d-fc102304cfb3.mp4', anaokulu:'https://d2ol7oe51mr4n9.cloudfront.net/user_3J15TAMGgWZ1uGCLpMstPVzZDlV/751e2074-897e-4c3b-907a-6374521d6c1e.mp4'};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-export const duz = s => s.toLocaleLowerCase('tr').replace(/[âîû]/g,c=>({â:'a',î:'i',û:'u'}[c])).replace(/[ığüşöç]/g,c=>({ı:'i',ğ:'g',ü:'u',ş:'s',ö:'o',ç:'c'}[c])).replace(/['’]/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 
 /* ---------- durum ---------- */
 const sakla = {
@@ -68,14 +67,14 @@ function kadroSektorDegisti(ad){
   if (k) return sektorSec(k);
   kadroSektorSec(ad); digerCiz(); kapak(); waGuncelle();
 }
-function sektorSec(s, sohbetiKoru = false, kadroyuKoru = false){
+function sektorSec(s, kadroyuKoru = false){
   if (!kadroyuKoru) kadroSektorSec(DEMO[s]);
   sek = s; sakla.yaz('sektor', s);
   document.body.dataset.sektor = s;
   document.documentElement.style.setProperty('--s', TEMA[s]);
   digerCiz();
   degisen.clear();
-  hepsiniCiz(sohbetiKoru);
+  hepsiniCiz();
 }
 
 /* ---------- kapak ---------- */
@@ -119,91 +118,6 @@ function izleOynat(){
 }
 $('#ses').addEventListener('click', e => { const v = $('#video'); v.muted = !v.muted; e.target.textContent = v.muted ? 'Sesi aç' : 'Sesi kapat'; e.target.setAttribute('aria-pressed', !v.muted); });
 
-/* ---------- sohbet ---------- */
-const anahtar = {}; // normalize edilmiş anahtarlar
-for (const [k, S] of Object.entries(SEKTOR)) anahtar[k] = S.sss.map(q => q.k.map(duz));
-const komutK = KOMUT.map(c => ({...c, k:c.k.map(duz)}));
-const izK = Object.fromEntries(Object.entries(IZ).map(([k, a]) => [k, a.map(duz)]));
-
-const GENEL = new Set(['ne kadar','kac para','ne zaman','saat','fark','sure','ucret','fiyat']);
-function puanla(q, s){
-  let en = {p:0, i:-1};
-  anahtar[s].forEach((ks, i) => {
-    let p = 0;
-    for (const k of ks) if (q.includes(' ' + k)) p += GENEL.has(k) ? 1 : (k.length >= 6 ? 2 : 1) + (k.includes(' ') ? 1 : 0);
-    if (p > en.p) en = {p, i};
-  });
-  return en;
-}
-function sektorIzi(q){
-  let en = {s:null, p:0};
-  for (const [s, ks] of Object.entries(izK)){ const p = ks.filter(k => q.includes(' ' + k)).length; if (p > en.p) en = {s, p}; }
-  return en;
-}
-function cevapla(soru){
-  const q = ' ' + duz(soru) + ' ';
-  const kom = komutK.find(c => c.k.some(k => q.includes(' ' + k)));
-  if (kom) return {tip:kom.tip, alt:kom.alt, s:sek};
-  const iz = sektorIzi(q), burada = puanla(q, sek);
-  if (iz.s && iz.s !== sek){
-    const orada = puanla(q, iz.s);
-    if (orada.p >= burada.p && orada.p > 0) return {tip:'sss', s:iz.s, i:orada.i, baska:true};
-    if (burada.p === 0) return {tip:'baska', s:iz.s};
-  }
-  if (burada.p > 0) return {tip:'sss', s:sek, i:burada.i};
-  return {tip:'yok', s:sek};
-}
-function balon(html, kim){
-  const d = document.createElement('div');
-  d.className = 'bal ' + kim;
-  d.innerHTML = html;
-  $('#akis').append(d); $('#akis').scrollTop = 1e6;
-  return d;
-}
-function ajanEtiket(s, id){ return `<span class="kim">${SEKTOR[s].ajan[id][0]}</span>`; }
-async function sor(soru){
-  if (!soru.trim()) return;
-  balon(esc(soru), 'ben');
-  const y = balon('<span class="yaziyor" aria-label="yazıyor"><i></i><i></i><i></i></span>', 'o', 'resepsiyon');
-  await new Promise(r => setTimeout(r, matchMedia('(prefers-reduced-motion:reduce)').matches ? 50 : 650));
-  const c = cevapla(soru), S = SEKTOR[c.s];
-  let h = '';
-  if (c.tip === 'sss'){
-    const q = S.sss[c.i];
-    h = ajanEtiket(c.s, 'resepsiyon') + (c.baska ? `<span class="uyari">Bu soru ${S.ad.toLocaleLowerCase('tr')} işine ait; o paketteki bilgilerle cevaplıyorum.</span>` : '') + esc(doldur(q.c, c.s));
-    if (c.baska) h += `<br><button class="gec" type="button" data-gec="${c.s}">Sayfayı ${S.kisa} paketine çevir</button>`;
-  } else if (c.tip === 'baska'){
-    h = ajanEtiket(sek, 'resepsiyon') + `Bu soru ${S.ad.toLocaleLowerCase('tr')} işine benziyor. ${S.kisa} paketinde bu konuları cevaplıyoruz.<br><button class="gec" type="button" data-gec="${c.s}">${S.kisa} paketine geç</button>`;
-  } else if (c.tip === 'sablon'){
-    const ad = {mesaj:'mesaj',hatirlatma:'hatırlatma',kampanya: c.s==='avukat' ? 'bilgilendirme' : 'kampanya'}[c.alt];
-    h = ajanEtiket(c.s, c.alt==='kampanya' ? 'pazarlama' : 'takip') + `İki ${ad} taslağı hazırladım, onaylarsanız gönderirim:` + S.sablon[c.alt].map(t => `<div class="kart">${esc(doldur(t, c.s))}</div>`).join('');
-    if (c.alt==='kampanya' && S.kampanyaNotu) h += `<span class="uyari" style="margin-top:.5rem">${esc(S.kampanyaNotu)}</span>`;
-  } else if (c.tip === 'ozet'){
-    const son = S.gun[S.gun.length - 1];
-    h = ajanEtiket(c.s, 'mudur') + esc(doldur(son[2], c.s));
-  } else {
-    h = ajanEtiket(sek, 'resepsiyon') + 'Bunu tam anlayamadım. Şunlardan birini mi soruyorsunuz?';
-    const yakin = S.sss.slice(0, 3).map(q => `<button class="gec" type="button" data-sor="${esc(q.s)}">${esc(q.s)}</button>`).join(' ');
-    h += '<br>' + yakin;
-  }
-  y.innerHTML = h; $('#akis').scrollTop = 1e6;
-}
-function sohbetKur(koru){
-  const S = SEKTOR[sek];
-  $('#pisim').textContent = deger().isletme + ' · ' + S.ajan.resepsiyon[0];
-  if (!koru){
-    $('#akis').innerHTML = '';
-    balon(ajanEtiket(sek, 'resepsiyon') + esc(doldur(`Merhaba, ben {isletme} asistanıyım. ${S.kisiler[0].toLocaleUpperCase('tr') + S.kisiler.slice(1)} bana fiyat, randevu, adres gibi her şeyi sorabilir. Siz de deneyin.`)), 'o', 'resepsiyon');
-  }
-  const oner = [...S.sss.slice(0, 6).map(q => q.s), 'Hatırlatma mesajı yaz', S === SEKTOR.avukat ? 'Bilgilendirme duyurusu yaz' : 'Kampanya metni yaz', 'Bugün ne yaptınız?'];
-  $('#oneri').innerHTML = oner.map(s => `<button type="button" data-sor="${esc(s)}">${esc(s)}</button>`).join('');
-}
-$('#form').addEventListener('submit', e => { e.preventDefault(); const i = $('#girdi'); sor(i.value); i.value = ''; });
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-sor]'); if (b) sor(b.dataset.sor);
-  const g = e.target.closest('[data-gec]'); if (g){ sektorSec(g.dataset.gec, true); }
-});
-
 /* ---------- bir gününüz ---------- */
 function bilgiForm(){
   const S = SEKTOR[sek], v = deger(), g = girilen[sek] || {};
@@ -217,36 +131,20 @@ $('#bform').addEventListener('submit', e => {
   const eski = girilen[sek] || {};
   degisen = new Set(Object.keys(yeni).filter(k => yeni[k] !== eski[k]));
   girilen[sek] = yeni; sakla.yaz('bilgi', girilen);
-  cizelge(); sohbetKur(true); sablon(); waGuncelle();
+  cizelge(); waGuncelle();
   $('#gmetin').textContent = 'Gün sizin bilgilerinizle yeniden yazıldı. İşaretli yerler girdiğiniz bilgilerden geliyor.';
   $('#cizelge').scrollIntoView({behavior:'smooth', block:'start'});
 });
 document.addEventListener('click', e => {
   if (e.target.id !== 'sifirla') return;
   delete girilen[sek]; sakla.yaz('bilgi', girilen); degisen.clear();
-  bilgiForm(); cizelge(); sohbetKur(true); sablon(); waGuncelle();
+  bilgiForm(); cizelge(); waGuncelle();
 });
 function cizelge(){
   const S = SEKTOR[sek];
+  $('#gmetin').textContent = quizSonuc ? 'Testteki yanıtlarınıza göre yazıldı. İşaretli yerler sizin sayılarınızla hesaplandı.' : 'Örnek bir gün. Yukarıdaki beş soruyu yanıtlayın, gün size göre yeniden yazılsın.';
   $('#cizelge').innerHTML = S.gun.map(([saat, id, m]) => `<li><time>${saat}</time><div><span class="kim">${S.ajan[id][0]}</span><p>${doldur(esc(m), sek, true)}</p></div></li>`).join('');
 }
-
-/* ---------- şablonlar ---------- */
-let sekmeAktif = 'mesaj';
-function sablon(){
-  const S = SEKTOR[sek];
-  const ad = {mesaj:'Mesaj', hatirlatma:'Hatırlatma', kampanya: sek==='avukat' ? 'Bilgilendirme' : 'Kampanya'};
-  $('#sekme').innerHTML = Object.keys(ad).map(k => `<button type="button" role="tab" data-t="${k}" aria-selected="${k===sekmeAktif}">${ad[k]}</button>`).join('');
-  const not = sekmeAktif==='kampanya' && S.kampanyaNotu ? `<p class="ipucu">${esc(S.kampanyaNotu)}</p>` : '';
-  $('#sablon').innerHTML = not + S.sablon[sekmeAktif].map((t, i) => `<div class="metin"><p>${esc(doldur(t))}</p><button type="button" data-kopya="${i}">Kopyala</button></div>`).join('');
-}
-$('#sekme').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b){ sekmeAktif = b.dataset.t; sablon(); } });
-$('#sablon').addEventListener('click', async e => {
-  const b = e.target.closest('[data-kopya]'); if (!b) return;
-  const t = doldur(SEKTOR[sek].sablon[sekmeAktif][+b.dataset.kopya]);
-  try{ await navigator.clipboard.writeText(t); b.textContent = 'Kopyalandı'; }catch(err){ b.textContent = 'Kopyalanamadı'; }
-  setTimeout(() => b.textContent = 'Kopyala', 1600);
-});
 
 /* ---------- quiz ---------- */
 let qi = 0, qcev = {};
@@ -288,7 +186,7 @@ function hesapla(){
 function sonuc(){
   const h = saatHesapla(qcev), [u, m] = unvan(h), el = $('#quizk');
   bot('bitti', 'Hesap tamam');
-  el.innerHTML = `<div class="sonuc" tabindex="-1"><span class="saat"><span class="gizli">${h} saat</span><span aria-hidden="true">${tambur(h)}<em>saat</em></span></span><span class="unvan">${u}</span><p>${m} Haftada yaklaşık ${h} saat, yılda ${Math.round(h*48/8)} iş günü eder.</p><div class="tus"><a class="d koyu" data-wa href="#">Bu saatleri geri almak istiyorum</a><button class="d cizgi" type="button" id="tekrar">Yeniden çöz</button></div><p class="kucuk">"Bir gününüz" kısmı cevaplarınıza göre güncellendi.</p></div>`;
+  el.innerHTML = `<div class="sonuc" tabindex="-1"><span class="saat"><span class="gizli">${h} saat</span><span aria-hidden="true">${tambur(h)}<em>saat</em></span></span><span class="unvan">${u}</span><p>${m} Haftada yaklaşık ${h} saat, yılda ${Math.round(h*48/8)} iş günü eder.</p><div class="tus"><a class="d koyu" data-wa href="#">Bu saatleri geri almak istiyorum</a><button class="d cizgi" type="button" id="tekrar">Yeniden çöz</button></div><p class="kucuk"><a href="#gun">Hemen alttaki gününüz</a> yanıtlarınıza göre yeniden yazıldı.</p></div>`;
   quizSonuc = {...qcev, saat:h, unvan:u}; sakla.yaz('quiz', quizSonuc);
   degisen = new Set(['mesaj','gece','ogle','gunders']); cizelge(); waGuncelle();
   el.firstChild.focus({preventScroll:true});
@@ -313,9 +211,9 @@ function waGuncelle(){
   document.querySelectorAll('[data-wa]').forEach(a => { a.href = href; a.target = '_blank'; a.rel = 'noopener'; });
 }
 
-function hepsiniCiz(koru){ kapak(); video(); sohbetKur(koru); bilgiForm(); cizelge(); sablon(); waGuncelle(); }
+function hepsiniCiz(){ kapak(); video(); bilgiForm(); cizelge(); waGuncelle(); }
 seciciKur(); kadroKur({degisince:waGuncelle, sektorDegisti:kadroSektorDegisti});
 kadroSektorSec(url || Object.values(DEMO).includes(kadroSektoru()) ? DEMO[sek] : kadroSektoru());
-sektorSec(sek, false, true); quiz(false);
+sektorSec(sek, true); quiz(false);
 /* görünür olunca robot ilk soruyu sorar */
 new IntersectionObserver((g, o) => { if (g[0].isIntersecting){ o.disconnect(); if (!qi) quiz(); } }, {threshold:.35}).observe($('#quiz'));

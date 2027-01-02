@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dijital Kadrom: işletmenizin yapay zekâ ekibi | İpekyolu Media</title>
-<meta name="description" content="Pilates stüdyosu, avukatlık bürosu ya da anaokulu: mesajları, randevuları, ödemeleri ve paylaşımları takip eden yedi kişilik yapay zekâ ekibi. Sektörünüzü seçin, demoyu deneyin.">
+<meta name="description" content="Pilates stüdyosu, avukatlık bürosu ya da anaokulu: mesajları, randevuları, ödemeleri ve paylaşımları takip eden yedi kişilik yapay zekâ ekibi. Sektörünüzü seçin, kadronuzu kurun.">
 <link rel="canonical" href="https://www.ipekyolumedia.com/kadrom/">
 <meta name="theme-color" content="#0B0D0B">
 <meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
@@ -13,15 +13,15 @@
 <meta property="og:image" content="https://www.ipekyolumedia.com/kadrom/gorsel/kadrom-paylasim.jpg">
 <meta property="og:url" content="https://www.ipekyolumedia.com/kadrom/">
 <link rel="preload" href="font/mona.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=6">
+<link rel="stylesheet" href="stil.css?v=7">
 </head>
 <body data-sektor="pilates">
-<a class="atla" href="#sohbet">Demoya geç</a>
+<a class="atla" href="#kadro">Kadro seçimine geç</a>
 
 <header class="ust">
   <a class="marka" href="https://www.ipekyolumedia.com/">İpekyolu Media</a>
   <nav class="menu" aria-label="Sayfa">
-    <a class="d gizli-mobil" href="#sohbet">Demoyu dene</a>
+    <a class="d gizli-mobil" href="#kadro">Kadronuzu seçin</a>
     <a class="d koyu" data-wa href="#">Ücretsiz görüşme</a>
   </nav>
 </header>
@@ -54,29 +54,29 @@
     <label class="sekl" for="kadrosek">Sektörünüz<select id="kadrosek"></select></label>
   </div>
   <div class="kadro">
+    <div class="kadro-kol">
     <div class="kadro-sol">
       <div class="mini"><div class="kare"><img src="gorsel/kahvehane-1600.webp" width="1600" height="900" loading="lazy" alt=""></div><div class="kare isimler" aria-hidden="true"></div></div>
       <ol class="koltuk" id="koltuk"></ol>
       <a class="skor" id="skor" href="#kazanc"><span class="skor-ad">Kazanç skoru</span><span><b data-para>0 TL</b> ayda</span><span><b data-saat>0 saat</b> haftada</span><i aria-hidden="true">↓</i></a>
-      <div class="kadro-alt"><p id="kadrosay" role="status"></p><a class="d koyu" data-wa href="#">Bu kadroyla görüşme iste</a></div>
+      <p class="kadrosay" id="kadrosay" role="status"></p>
+    </div>
+    <div class="kazanc" id="kazanc">
+      <h3>Kadronuzun kazancı</h3>
+      <table class="kaztab">
+        <thead><tr><th scope="col">Robot</th><th scope="col">Günde</th><th scope="col">Haftada</th><th scope="col">Ayda</th></tr></thead>
+        <tbody id="kazsatir"></tbody>
+        <tfoot id="kaztoplam"></tfoot>
+      </table>
+      <p class="kazanc-dip">Örnek hesap: her robot günde 2 saat, haftada 5 gün iş üstlenir, karşılığı ayda ortalama 40.000 TL maaştır. Paket ücreti düşülmedi, sonuç işletmeye göre değişir.</p>
+      <a class="d koyu" data-wa href="#">Bu kadroyla görüşme iste</a>
+    </div>
     </div>
     <div id="kadroliste"></div>
   </div>
 </section>
 
-<section class="olcum" aria-label="Kazanç hesabı">
-  <div class="kazanc" id="kazanc">
-    <div class="kazanc-ust">
-      <div><h2>Kadronuzun kazancı</h2><p class="olcum-not" id="kazancnot"></p></div>
-      <dl class="sayac"><div><dt>Maddi kazanç, ayda</dt><dd data-para>0 TL</dd></div><div><dt>Zaman kazancı, haftada</dt><dd data-saat>0 saat</dd></div></dl>
-    </div>
-    <table class="kaztab">
-      <thead><tr><th scope="col">Robot</th><th scope="col">Günde</th><th scope="col">Haftada</th><th scope="col">Ayda</th></tr></thead>
-      <tbody id="kazsatir"></tbody>
-      <tfoot id="kaztoplam"></tfoot>
-    </table>
-    <p class="kazanc-dip">Örnek hesaptır. Her robotun üstlendiği iş günde 2 saat, haftada 5 gün; karşılığı ayda ortalama 40.000 TL maaş sayıldı. Paket ücreti düşülmedi, gerçek sonuç işletmeye göre değişir.</p>
-  </div>
+<section class="olcum" aria-labelledby="qbas">
   <div class="olcum-ic" id="quiz">
     <div class="bot" id="bot" data-hal="bekle" aria-hidden="true">
       <div class="bot-kare"><div class="bot-yuz"><img src="gorsel/mudur.webp" width="620" height="465" loading="lazy" alt=""><i class="goz"></i><i class="goz sag"></i></div><i class="tarama"></i></div>
@@ -90,6 +90,15 @@
   </div>
 </section>
 
+<section class="blok iki" id="gun" aria-labelledby="gbas">
+  <div class="yan">
+    <h2 id="gbas">Bir gününüz</h2>
+    <p id="gmetin"></p>
+    <details class="bilgi" id="bilgi"><summary>İşletmenizi tanıtın</summary><form id="bform"></form><p class="kucuk">Bilgiler sadece bu tarayıcıda kalır, bize gönderilmez.</p></details>
+  </div>
+  <ol class="cizelge" id="cizelge"></ol>
+</section>
+
 <section class="blok iki" aria-labelledby="vbas">
   <div class="yan">
     <h2 id="vbas">30 saniyede bir gece</h2>
@@ -99,42 +108,9 @@
   <div class="sahne"><div class="telefon"><video id="video" muted playsinline loop preload="metadata" aria-label="Dijital Kadrom tanıtım videosu"></video></div></div>
 </section>
 
-<section class="blok iki" id="sohbet" aria-labelledby="sbas">
-  <div class="yan">
-    <h2 id="sbas">Müşteriniz soruyor</h2>
-    <p>Asistan, işletmenizin bilgileriyle cevap verir. "Hatırlatma mesajı yaz" ya da "bugün ne yaptınız?" diye de sorabilirsiniz.</p>
-  </div>
-  <div class="panel">
-    <div class="panel-ust"><b id="pisim"></b><span id="pdurum">çevrimiçi</span></div>
-    <div class="akis" id="akis" role="log" aria-live="polite" tabindex="0" aria-label="Sohbet"></div>
-    <div class="oneri" id="oneri" role="group" aria-label="Örnek sorular"></div>
-    <form id="form" class="yaz"><label class="gizli" for="girdi">Sorunuz</label><input id="girdi" autocomplete="off" enterkeyhint="send" placeholder="Bir soru yazın"><button type="submit">Gönder</button></form>
-  </div>
-</section>
-
-<section class="blok iki" id="gun" aria-labelledby="gbas">
-  <div class="yan">
-    <h2 id="gbas">Bir gününüz</h2>
-    <p id="gmetin">Örnek bir işletmenin günü. Bilgilerinizi girerseniz gün sizin işletmenizle yeniden yazılır.</p>
-    <details class="bilgi" id="bilgi"><summary>İşletmenizi tanıtın</summary><form id="bform"></form><p class="kucuk">Bilgiler sadece bu tarayıcıda kalır, bize gönderilmez.</p></details>
-  </div>
-  <ol class="cizelge" id="cizelge"></ol>
-</section>
-
-<section class="blok iki" aria-labelledby="tbas">
-  <div class="yan">
-    <h2 id="tbas">Hazır metinler</h2>
-    <p id="tmetin">Ekip her mesajı sizin dilinizde yazar, siz onaylarsınız.</p>
-  </div>
-  <div class="sablonlar">
-    <div class="sekme" role="tablist" id="sekme" aria-label="Metin türü"></div>
-    <div id="sablon" class="metinler" role="tabpanel"></div>
-  </div>
-</section>
-
 <section class="son" aria-labelledby="cbas">
   <div class="son-ic">
-    <h2 id="cbas">15 dakikada kuralım mı?</h2>
+    <h2 id="cbas">Birlikte 15 dakikada güzel bir şeyler inşa edelim</h2>
     <p>Ücretsiz görüşmede işletmenize uygun ekibi birlikte seçeriz. Kurulumu yerinde ya da uzaktan yapıyoruz.</p>
     <p class="sonkadro" id="sonkadro"></p>
     <a class="d koyu buyuk" data-wa href="#">WhatsApp'tan ücretsiz görüşme iste</a>
@@ -150,6 +126,6 @@
     <p class="alt-not">Bu sayfadaki işletme adları, kişiler ve rakamlar örnektir. Gerçek kurulumda cevaplar işletmenizin kendi bilgilerinden gelir.</p>
   </div>
 </footer>
-<script type="module" src="app.js?v=8"></script>
+<script type="module" src="app.js?v=9"></script>
 </body>
 </html>
