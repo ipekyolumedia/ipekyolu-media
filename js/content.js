@@ -43,12 +43,15 @@
     }
 
     /* Açılış */
+    /* CRM'de hâlâ eski slogan duruyorsa sayfadaki yeni slogan kalır; CRM'de değiştirilirse oradaki geçerli olur */
+    if (hero.line1 && !(hero.line1 === 'Dijitalde' && hero.line2 === 'iz bırakan')) {
     set('.hero .eyebrow', '<span class="dot"></span> ' + esc(hero.eyebrow));
     var lines = [hero.line1, hero.line2, hero.line3];
     set('#hero-title', '<span class="ghost" aria-hidden="true">İpekyolu</span>' + lines.map(function (l, i) {
       return '<span class="ln"><span>' + (i === 1 ? '<em>' + esc(l) + '</em>' : esc(l)) + '</span></span>';
     }).join(''));
     set('.hero .lead', esc(hero.lead));
+    }
     set('.hero .facts', list(hero.facts).map(function (f) { return '<li><b>' + esc(f.big) + '</b><span>' + esc(f.small) + '</span></li>'; }).join(''));
 
     /* Kartlar */
